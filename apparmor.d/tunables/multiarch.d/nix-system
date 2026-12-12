@@ -1,8 +1,6 @@
 @{nix32} = [0-9a-z]
 @{nixhash} = @{nix32}@{nix32}@{nix32}@{nix32}@{nix32}@{nix32}@{nix32}@{nix32}@{nix32}@{nix32}@{nix32}@{nix32}@{nix32}@{nix32}@{nix32}@{nix32}@{nix32}@{nix32}@{nix32}@{nix32}@{nix32}@{nix32}@{nix32}@{nix32}@{nix32}@{nix32}@{nix32}@{nix32}@{nix32}@{nix32}@{nix32}@{nix32}
-@{nixchar} = [-a-zA-Z0-9_\.]
-@{nixname} = @{nixchar}{@{nixchar},}{@{nixchar},}{@{nixchar},}{@{nixchar},}{@{nixchar},}{@{nixchar},}{@{nixchar},}{@{nixchar},}{@{nixchar},}{@{nixchar},}{@{nixchar},}{@{nixchar},}{@{nixchar},}{@{nixchar},}{@{nixchar},}{@{nixchar},}{@{nixchar},}{@{nixchar},}{@{nixchar},}{@{nixchar},}{@{nixchar},}{@{nixchar},}{@{nixchar},}{@{nixchar},}{@{nixchar},}{@{nixchar},}{@{nixchar},}{@{nixchar},}{@{nixchar},}{@{nixchar},}{@{nixchar},}{@{nixchar},}{@{nixchar},}{@{nixchar},}{@{nixchar},}{@{nixchar},}{@{nixchar},}{@{nixchar},}{@{nixchar},}{@{nixchar},}{@{nixchar},}{@{nixchar},}{@{nixchar},}{@{nixchar},}{@{nixchar},}{@{nixchar},}{@{nixchar},}{@{nixchar},}{@{nixchar},}{@{nixchar},}{@{nixchar},}{@{nixchar},}{@{nixchar},}{@{nixchar},}{@{nixchar},}{@{nixchar},}{@{nixchar},}{@{nixchar},}{@{nixchar},}{@{nixchar},}{@{nixchar},}{@{nixchar},}
-@{nixpkg} = /nix/store/@{nixhash}-@{nixname}
+@{nixpkg} = /nix/store/@{nixhash}-*
 
 @{bin} += @{nixpkg}/bin /run/current-system/sw/bin
 @{sbin} += @{nixpkg}/sbin /run/current-system/sw/sbin
