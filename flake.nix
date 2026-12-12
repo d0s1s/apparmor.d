@@ -56,6 +56,7 @@
               serviceConfig = {
                 StateDirectory = "apparmor";
                 CacheDirectory = "apparmor";
+            ReadWritePaths = [ "/var/cache/apparmor" ];
                 ExecStart = lib.mkAfter [
                   "${pkgs.writeShellScript "load-apparmor-d" ''
                     mkdir -p /var/cache/apparmor
