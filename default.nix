@@ -22,7 +22,7 @@ pkgs.buildGoModule {
 
     for f in $out/etc/apparmor.d/*; do
       if [ -f "$f" ]; then
-        if ! apparmor_parser -Q -I $out/etc/apparmor.d "$f" >/dev/null 2>&1; then
+        if ! apparmor_parser -Q -o /dev/null -I $out/etc/apparmor.d "$f" >/dev/null 2>&1; then
           echo "Removing incompatible profile: $(basename "$f")"
           rm -f "$f"
         fi
