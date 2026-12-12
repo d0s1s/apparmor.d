@@ -1,5 +1,14 @@
 { pkgs ? import <nixpkgs> {} }:
 
+let
+  incompatibleProfiles = [
+    "bitwarden" "claude" "claude-desktop" "discord" "element-desktop"
+    "freetube" "labwc" "linuxqq" "mono-sgen" "openbox" "protonmail"
+    "session-desktop" "signal-desktop" "spotify" "sudo" "sudo-rs"
+    "superproductivity" "su-rs" "torsocks" "vesktop" "wechat"
+    "wechat-appimage" "wechat-universal" "xinit"
+  ];
+in
 pkgs.buildGoModule {
   pname = "apparmor.d";
   version = "unstable-nix";
@@ -17,6 +26,18 @@ pkgs.buildGoModule {
     cp -r .build/apparmor.d/abstractions $out/etc/apparmor.d/
     cp -r .build/apparmor.d/tunables $out/etc/apparmor.d/
     find .build/apparmor.d -maxdepth 2 -type f -exec cp {} $out/etc/apparmor.d/ \;
+
+    # Eliminamos perfiles incompatibles con NixOS o conflictos de parser
     rm -f $out/etc/apparmor.d/hostname
+    for p in ${toString incompatibleProfiles}; do
+      rm -f "$out/etc/apparmor.d/$p"
+    done
+
+    # Eliminamos fragmentos auxiliares sueltos que no son perfiles completos
+    for f in $out/etc/apparmor.d/*; do
+      if [ -f "$f" ] && ! grep -q "^profile " "$f"; then
+        rm -f "$f"
+      fi
+    done
   '';
 }
