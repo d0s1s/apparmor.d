@@ -23,6 +23,7 @@ pkgs.buildGoModule {
 
   postPatch = ''
     rm -f apparmor.d/groups/flatpak/flatpak-session-helper-app
+    $out/bin/aa-mode -d $out/etc/apparmor.d complain
   '';
 
   postInstall = ''
@@ -44,5 +45,6 @@ pkgs.buildGoModule {
         rm -f "$f"
       fi
     done
+    $out/bin/aa-mode -d $out/etc/apparmor.d complain
   '';
 }

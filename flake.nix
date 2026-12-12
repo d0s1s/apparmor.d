@@ -60,7 +60,7 @@
                   "${pkgs.writeShellScript "load-apparmor-d" ''
                     mkdir -p /var/cache/apparmor
                     ${lib.optionalString (complainProfiles != [ ]) ''
-                      ${pkgs.apparmor-parser}/bin/apparmor_parser --replace --complain --write-cache --cache-loc /var/cache/apparmor \
+                      ${pkgs.apparmor-parser}/bin/apparmor_parser --replace --write-cache --cache-loc /var/cache/apparmor \
                         ${lib.concatMapStringsSep " " (p: "${profileDir}/${p}") complainProfiles}
                     ''}
                     ${lib.optionalString (enforceProfiles != [ ]) ''
