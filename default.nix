@@ -7,6 +7,11 @@ let
     "session-desktop" "signal-desktop" "spotify" "sudo" "sudo-rs"
     "superproductivity" "su-rs" "torsocks" "vesktop" "wechat"
     "wechat-appimage" "wechat-universal" "xinit"
+    "baloorunner" "child-open-any" "code" "code-extensions" "code-shells"
+    "cron" "dbus-session" "dbus-system" "editor" "gio-launch-desktop"
+    "gnome-calculator-search-provider" "kstart" "makepkg" "mullvad-gui"
+    "open" "pacman" "pkexec" "shell" "systemd-cat" "systemd-homed"
+    "systemd-run" "umu-bwrap" "xdg-email" "xdg-open"
   ];
 in
 pkgs.buildGoModule {
@@ -25,15 +30,14 @@ pkgs.buildGoModule {
     DISTRIBUTION=arch $out/bin/prebuild --abi 5 --buildir .build
     cp -r .build/apparmor.d/abstractions $out/etc/apparmor.d/
     cp -r .build/apparmor.d/tunables $out/etc/apparmor.d/
-    find .build/apparmor.d -type f -not -path "*/abstractions/*" -not -path "*/tunables/*" -exec cp {} $out/etc/apparmor.d/ \;
+    cp -r .build/apparmor.d/mappings $out/etc/apparmor.d/
+    find .build/apparmor.d -type f -not -path "*/abstractions/*" -not -path "*/tunables/*" -not -path "*/mappings/*" -exec cp {} $out/etc/apparmor.d/ \;
 
-    # Eliminamos perfiles incompatibles con NixOS o conflictos de parser
     rm -f $out/etc/apparmor.d/hostname
     for p in ${toString incompatibleProfiles}; do
       rm -f "$out/etc/apparmor.d/$p"
     done
 
-    # Eliminamos fragmentos auxiliares sueltos que no son perfiles completos
     for f in $out/etc/apparmor.d/*; do
       if [ -f "$f" ] && ! grep -q "^profile " "$f"; then
         rm -f "$f"
