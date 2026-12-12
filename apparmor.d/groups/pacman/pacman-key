@@ -21,7 +21,7 @@ profile pacman-key @{exec_path} {
   @{bin}/basename     rix,
   @{bin}/chmod        rix,
   @{bin}/gettext      rix,
-  @{bin}/gpg{,2}      rCx -> &gpg,
+  profile gpg @{bin}/gpg{,2}      rCx -> &gpg,
   @{bin}/{,e}grep     rix,
   @{bin}/ngettext     rix,
   @{bin}/pacman-conf  rPx -> &pacman-conf,
@@ -52,7 +52,7 @@ profile pacman-key @{exec_path} {
     network inet6 stream,
     network unix stream,
 
-    @{bin}/gpg{,2}     mr,
+    profile gpg @{bin}/gpg{,2}     mr,
     @{bin}/dirmngr    rix,
     @{bin}/gpg-agent  rix,
 

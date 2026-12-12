@@ -45,7 +45,7 @@ profile systemd-sysupdated @{exec_path} flags=(attach_disconnected) {
   @{exec_path} mr,
 
   @{lib}/ r,
-  @{bin}/gpg{,2}                   ix,
+  profile gpg @{bin}/gpg{,2}                   ix,
   @{lib}/systemd/systemd-pull      ix, # TODO: nnp stack
   @{lib}/systemd/systemd-sysupdate ix, # TODO: nnp stack
 

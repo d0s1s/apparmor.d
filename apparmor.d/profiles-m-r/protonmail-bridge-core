@@ -68,7 +68,7 @@ profile protonmail-bridge-core @{exec_path} flags=(attach_disconnected) {
     @{bin}/env         rix,
     @{bin}/getopt      rix,
     @{bin}/git         rpx -> pass//git,
-    @{bin}/gpg{,2}     rpx -> pass//gpg,
+    profile gpg @{bin}/gpg{,2}     rpx -> pass//gpg,
     @{bin}/mkdir       rix,
     @{bin}/rm          rix,
     @{bin}/rmdir       rix,
@@ -76,7 +76,7 @@ profile protonmail-bridge-core @{exec_path} flags=(attach_disconnected) {
     @{bin}/tail        rix,
     @{bin}/tree        rix,
     @{bin}/tty         rix,
-    @{bin}/which{,.debianutils}  rix,
+    profile which @{bin}/which{,.debianutils}  rix,
 
          owner @{user_passwordstore_dirs}/ r,
          owner @{user_passwordstore_dirs}/.gpg-id r,

@@ -23,7 +23,7 @@ profile needrestart-vmlinuz-get-version @{exec_path} {
   @{bin}/rm                    rix,
   @{bin}/tail                  rix,
   @{bin}/tr                    rix,
-  @{bin}/which{,.debianutils}  rPx,
+  profile which @{bin}/which{,.debianutils}  rPx,
   @{bin}/xz                    rix,
 
   @{efi}/amd-ucode.img r,

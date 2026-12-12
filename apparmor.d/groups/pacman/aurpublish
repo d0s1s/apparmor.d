@@ -31,7 +31,7 @@ profile aurpublish @{exec_path} flags=(attach_disconnected) {
   @{bin}/date        rix,
   @{bin}/gettext     rix,
   @{bin}/git         rPx,
-  @{bin}/gpg{,2}     rCx -> gpg,
+  profile gpg @{bin}/gpg{,2}     rCx -> gpg,
   @{bin}/makepkg     rix,
   @{bin}/mkdir       rix,
   @{bin}/mktemp      rix,
@@ -66,7 +66,7 @@ profile aurpublish @{exec_path} flags=(attach_disconnected) {
   profile gpg {
     include <abstractions/base>
 
-    @{bin}/gpg{,2} mr,
+    profile gpg @{bin}/gpg{,2} mr,
     @{bin}/gpgconf mr,
     @{bin}/gpg-agent rix,
     @{lib}/{,gnupg/}scdaemon rix,

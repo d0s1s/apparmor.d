@@ -23,7 +23,7 @@ profile texstudio @{exec_path} {
   @{bin}/pdftex ix,
   @{bin}/kpsewhich ix,
   @{bin}/gsettings ix,
-  @{bin}/which{,.debianutils} ix,
+  profile which @{bin}/which{,.debianutils} ix,
 
   /usr/share/texmf-dist/{,**} r,
   /usr/share/doc/texstudio/{,**} r,

@@ -30,7 +30,7 @@ profile update-smart-drivedb @{exec_path} {
   @{bin}/          r,
   @{sbin}/smartctl  rPx,
 
-  @{bin}/gpg{,2}    rCx -> gpg,
+  profile gpg @{bin}/gpg{,2}    rCx -> gpg,
   @{bin}/wget       rCx -> browse,
   @{bin}/curl       rCx -> browse,
   @{bin}/lynx       rCx -> browse,
@@ -47,7 +47,7 @@ profile update-smart-drivedb @{exec_path} {
     include <abstractions/base>
     include <abstractions/consoles>
 
-    @{bin}/gpg{,2} mr,
+    profile gpg @{bin}/gpg{,2} mr,
 
     @{bin}/gpg-agent rix,
 

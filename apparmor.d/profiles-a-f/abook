@@ -17,7 +17,7 @@ profile abook @{exec_path} {
 
   # Used for printing
   @{sh_path}         rix,
-  @{bin}/lp{,r}     rPUx,
+  profile lp @{bin}/lp{,r}     rPUx,
   # Abook has built in support to launch mutt
   @{bin}/mutt       rPUx,
 

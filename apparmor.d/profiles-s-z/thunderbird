@@ -39,7 +39,7 @@ profile thunderbird @{exec_path} flags=(attach_disconnected) {
   @{lib}/@{multiarch}/qt5/plugins/kf5/org.kde.kwindowsystem.platforms/KF5WindowSystemX11Plugin.so mr,
 
   # GPG integration
-  @{bin}/gpg{,2}     rPx,
+  profile gpg @{bin}/gpg{,2}     rPx,
   @{bin}/gpgconf     rPx,
   @{bin}/gpgsm       rPx,
 

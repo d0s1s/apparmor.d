@@ -25,7 +25,7 @@ profile bazaar-refresh-worker @{exec_path} flags=(attach_disconnected,mediate_de
 
   @{exec_path} mr,
 
-  @{bin}/gpg{,2}             Px -> bazaar//gpg,
+  profile gpg @{bin}/gpg{,2}             Px -> bazaar//gpg,
   @{bin}/gpgconf             Px -> bazaar//gpg,
   @{bin}/gpgsm               Px -> bazaar//gpg,
 

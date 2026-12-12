@@ -49,7 +49,7 @@ profile dpkg-preconfigure @{exec_path} {
   @{bin}/touch                 ix,
   @{bin}/tr                    ix,
   @{bin}/uniq                  ix,
-  @{bin}/which{,.debianutils} rix,
+  profile which @{bin}/which{,.debianutils} rix,
 
   @{bin}/apt-extracttemplates      Px,
   @{bin}/dpkg                      Px -> child-dpkg,

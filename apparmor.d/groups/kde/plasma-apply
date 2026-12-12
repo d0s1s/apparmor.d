@@ -16,7 +16,7 @@ profile plasma-apply @{exec_path} {
 
   @{exec_path} mrix,
 
-  @{bin}/kbuildsycoca{,5,6} Px,
+  profile kbuildsycoca @{bin}/kbuildsycoca{,5,6} Px,
   @{bin}/xrdb              rPx,
 
   #aa:exec kwin-applywindowdecoration

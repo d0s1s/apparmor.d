@@ -34,7 +34,7 @@ profile superproductivity @{exec_path} flags=(attach_disconnected) {
   @{sh_path}                  rix,
   @{bin}/gdbus                rix,
   @{bin}/speech-dispatcher    rPx,
-  @{bin}/which{,.debianutils} rix,
+  profile which @{bin}/which{,.debianutils} rix,
 
   @{open_path}         rPx -> child-open-strict,
 

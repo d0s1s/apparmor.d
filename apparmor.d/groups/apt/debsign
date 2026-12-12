@@ -30,10 +30,10 @@ profile debsign @{exec_path} {
   @{bin}/mv         rix,
   @{bin}/rm         rix,
   @{bin}/sed        rix,
-  @{bin}/sha{1,256,512}sum rix,
+  profile sha @{bin}/sha{1,256,512}sum rix,
   @{bin}/stty       rix,
 
-  @{bin}/gpg{,2} rCx -> gpg,
+  profile gpg @{bin}/gpg{,2} rCx -> gpg,
 
   /etc/devscripts.conf r,
 
@@ -47,7 +47,7 @@ profile debsign @{exec_path} {
   profile gpg {
     include <abstractions/base>
 
-    @{bin}/gpg{,2} mr,
+    profile gpg @{bin}/gpg{,2} mr,
 
     owner @{user_gpg_dirs}/ r,
     owner @{user_gpg_dirs}/** rwlk -> @{user_gpg_dirs}/**,

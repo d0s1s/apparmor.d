@@ -48,12 +48,12 @@ profile plasma-discover @{exec_path} flags=(attach_disconnected,mediate_deleted)
   @{sh_path}      rix,
   @{open_path}    Px -> child-open-browsers,
 
-  @{bin}/fusermount{,3}           Cx -> fusermount,
+  profile fusermount @{bin}/fusermount{,3}           Cx -> fusermount,
   @{bin}/gpg                     rCx -> gpg,
   @{bin}/gpgconf                 rCx -> gpg,
   @{bin}/gpgsm                   rCx -> gpg,
   @{bin}/kplymouththemeinstaller rPx,
-  @{bin}/kreadconfig{,5}         rPx,
+  profile kreadconfig @{bin}/kreadconfig{,5}         rPx,
   @{bin}/krunner-plugininstaller rPx,
   @{bin}/sddmthemeinstaller       Px,
   @{bin}/servicemenuinstaller     Px,
@@ -248,7 +248,7 @@ profile plasma-discover @{exec_path} flags=(attach_disconnected,mediate_deleted)
   profile gpg {
     include <abstractions/base>
 
-    @{bin}/gpg{,2} mr,
+    profile gpg @{bin}/gpg{,2} mr,
     @{bin}/gpgconf mr,
     @{bin}/gpgsm   mr,
 

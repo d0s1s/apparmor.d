@@ -50,7 +50,7 @@ profile sddm @{exec_path} flags=(attach_disconnected,mediate_deleted) {
   @{bin}/ksecretd                             Px,
   @{bin}/kwalletd[56]                         Px,
   @{bin}/kwin_wayland                         Px,
-  @{bin}/sddm-greeter{,-qt6}                  Px,
+  profile sddm-greeter @{bin}/sddm-greeter{,-qt6}                  Px,
   @{bin}/Xorg                                 Px,
   @{lib}/{,sddm/}sddm-helper                 rix,
   @{lib}/@{multiarch}/sddm/sddm-helper       rix,

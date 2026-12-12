@@ -36,7 +36,7 @@ profile gdm-xsession @{exec_path} {
   @{bin}/tr              rix,
   @{bin}/truncate        rix,
   @{bin}/tty             rix,
-  @{bin}/which{,.debianutils}  rix,
+  profile which @{bin}/which{,.debianutils}  rix,
 
   @{bin}/dbus-update-activation-environment    rCx -> dbus,
   @{bin}/dpkg-query                            rpx,

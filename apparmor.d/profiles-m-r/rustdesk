@@ -30,7 +30,7 @@ profile rustdesk @{exec_path} {
 
   @{bin}/loginctl rPx,  # connection popup
   @{bin}/ls rix,
-  @{bin}/which{,.debianutils} rix,
+  profile which @{bin}/which{,.debianutils} rix,
 
   @{bin}/sudo           rCx -> sudo,
   @{sh_path}            rPx -> rustdesk_shell,

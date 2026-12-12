@@ -90,7 +90,7 @@ profile openvpn @{exec_path} flags=(attach_disconnected) {
     @{bin}/cut                rix,
     @{bin}/ip                 rix, #aa:lint ignore=sbin
     @{sbin}/ip                rix,
-    @{bin}/which{,.debianutils}  rix,
+    profile which @{bin}/which{,.debianutils}  rix,
     @{sbin}/xtables-{nft,legacy}-multi  rix,
 
     /etc/iproute2/rt_tables r,

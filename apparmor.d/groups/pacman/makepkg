@@ -30,7 +30,7 @@ profile makepkg @{exec_path} flags=(attach_disconnected,mediate_deleted) {
   file,
 
   @{pager_path}                 Px -> child-pager,
-  @{bin}/gpg{,2}                Cx -> gpg,
+  profile gpg @{bin}/gpg{,2}                Cx -> gpg,
   @{bin}/gpgconf                Cx -> gpg,
   @{bin}/gpgsm                  Cx -> gpg,
   @{bin}/lsb_release            Px,
@@ -46,7 +46,7 @@ profile makepkg @{exec_path} flags=(attach_disconnected,mediate_deleted) {
 
     network netlink raw,
 
-    @{bin}/gpg{,2} mr,
+    profile gpg @{bin}/gpg{,2} mr,
     @{bin}/gpgconf mr,
     @{bin}/gpgsm   mr,
 

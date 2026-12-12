@@ -1,6 +1,6 @@
 @{nix32} = [0-9a-z]
-@{nixhash} = @{nix32}@{nix32}@{nix32}@{nix32}@{nix32}@{nix32}@{nix32}@{nix32}@{nix32}@{nix32}@{nix32}@{nix32}@{nix32}@{nix32}@{nix32}@{nix32}@{nix32}@{nix32}@{nix32}@{nix32}@{nix32}@{nix32}@{nix32}@{nix32}@{nix32}@{nix32}@{nix32}@{nix32}@{nix32}@{nix32}@{nix32}@{nix32}
-@{nixpkg} = /nix/store/@{nixhash}-*
+@{nix16} = @{nix32}@{nix32}@{nix32}@{nix32}@{nix32}@{nix32}@{nix32}@{nix32}@{nix32}@{nix32}@{nix32}@{nix32}@{nix32}@{nix32}@{nix32}@{nix32}
+@{nixpkg} = /nix/store/@{nix16}*-*
 
 @{bin} += @{nixpkg}/bin /run/current-system/sw/bin
 @{sbin} += @{nixpkg}/sbin /run/current-system/sw/sbin

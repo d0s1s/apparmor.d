@@ -61,7 +61,7 @@ profile snap @{exec_path} flags=(attach_disconnected) {
   @{bin}/mount rix,
   @{bin}/zenity rix,
 
-  @{bin}/gpg{,2}          rCx -> gpg,
+  profile gpg @{bin}/gpg{,2}          rCx -> gpg,
   @{bin}/systemctl        rCx -> systemctl,
   @{bin}/systemd-run      rCx -> run, # Start snap from the cli
   @{bin}/unsquashfs       rCx -> unsquashfs,
@@ -126,7 +126,7 @@ profile snap @{exec_path} flags=(attach_disconnected) {
   profile gpg {
     include <abstractions/base>
 
-    @{bin}/gpg{,2} mr,
+    profile gpg @{bin}/gpg{,2} mr,
 
     @{bin}/dirmngr           rix,
     @{bin}/gpg-agent         rix,

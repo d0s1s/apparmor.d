@@ -41,7 +41,7 @@ profile mutt @{exec_path} {
   @{editor_path}         rCx -> editor,
   @{pager_path}          rCx -> pager,
 
-  @{bin}/gpg{2,}         rCx -> gpg,
+  profile gpg @{bin}/gpg{2,}         rCx -> gpg,
   @{bin}/gpgconf         rCx -> gpg,
   @{bin}/gpgsm           rCx -> gpg,
   @{bin}/pgpewrap        rCx -> gpg,
@@ -126,7 +126,7 @@ profile mutt @{exec_path} {
     include <abstractions/base>
     include <abstractions/nameservice-strict>
 
-    @{bin}/gpg{,2}  mrix,
+    profile gpg @{bin}/gpg{,2}  mrix,
     @{bin}/gpgconf  mr,
     @{bin}/gpgsm    mr,
     @{bin}/pgpewrap mr,

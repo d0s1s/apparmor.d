@@ -60,7 +60,7 @@ profile flatpak-system-helper @{exec_path} flags=(attach_disconnected,mediate_de
 
   }
 
-  @{bin}/gpg{,2}           Cx -> gpg,
+  profile gpg @{bin}/gpg{,2}           Cx -> gpg,
   @{bin}/gpgconf           Cx -> gpg,
   @{bin}/gpgsm             Cx -> gpg,
   @{lib}/revokefs-fuse    rix,
@@ -131,7 +131,7 @@ profile flatpak-system-helper @{exec_path} flags=(attach_disconnected,mediate_de
     @{bin}/tar     ix,
     @{bin}/xz      ix,
 
-    @{bin}/gtk{,4}-update-icon-cache  Px -> flatpak-system-helper//bwrap//&gtk-update-icon-cache,
+    profile gtk @{bin}/gtk{,4}-update-icon-cache  Px -> flatpak-system-helper//bwrap//&gtk-update-icon-cache,
     @{bin}/update-desktop-database    Px -> flatpak-system-helper//bwrap//&update-desktop-database,
     @{bin}/update-mime-database       Px -> flatpak-system-helper//bwrap//&update-mime-database,
 
@@ -173,7 +173,7 @@ profile flatpak-system-helper @{exec_path} flags=(attach_disconnected,mediate_de
     include <abstractions/base>
     include <abstractions/nameservice-strict>
 
-    @{bin}/gpg{,2}  mr,
+    profile gpg @{bin}/gpg{,2}  mr,
     @{bin}/gpgconf  mr,
     @{bin}/gpgsm    mr,
 

@@ -16,7 +16,7 @@ profile update-notifier-crash @{exec_path} {
   @{bin}/{,e}grep                       ix,
   @{bin}/groups                         Px,
   @{bin}/systemctl                      Cx -> systemctl,
-  @{bin}/which{,.debianutils}          rix,
+  profile which @{bin}/which{,.debianutils}          rix,
   @{sh_path}                            mr,
   @{lib}/update-notifier/system-crash-notification PUx, # TODO: Px
   /usr/share/apport/apport-checkreports Px,

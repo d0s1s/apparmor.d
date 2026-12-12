@@ -25,7 +25,7 @@ profile paccache @{exec_path} flags=(attach_disconnected) {
   @{bin}/date         rix,
   @{bin}/find         rix,
   @{bin}/gettext      rix,
-  @{bin}/gpg{,2}      rix,
+  profile gpg @{bin}/gpg{,2}      rix,
   @{bin}/gpgconf      rix,
   @{bin}/gpgsm        rix,
   @{bin}/mv           rix,

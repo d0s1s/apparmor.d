@@ -18,7 +18,7 @@ profile gpa @{exec_path} {
 
   @{bin}/gpgconf           rPx,
   @{bin}/gpg-connect-agent rPx,
-  @{bin}/gpg{,2}           rPx,
+  profile gpg @{bin}/gpg{,2}           rPx,
   @{bin}/gpgsm             rPx,
 
   /usr/share/gpa/{,*} r,

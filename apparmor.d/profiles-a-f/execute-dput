@@ -17,7 +17,7 @@ profile execute-dput @{exec_path} {
 
   @{sh_path}        rix,
   @{bin}/dpkg       rPx -> child-dpkg,
-  @{bin}/gpg{,2}    rCx -> gpg,
+  profile gpg @{bin}/gpg{,2}    rCx -> gpg,
   @{bin}/gpgconf    rCx -> gpg,
   @{bin}/gpgsm      rCx -> gpg,
 
@@ -38,7 +38,7 @@ profile execute-dput @{exec_path} {
     include <abstractions/base>
 
     @{bin}/gpgconf mr,
-    @{bin}/gpg{,2} mr,
+    profile gpg @{bin}/gpg{,2} mr,
     @{bin}/gpgsm mr,
 
     owner @{user_gpg_dirs}/ rw,

@@ -16,7 +16,7 @@ profile browserpass @{exec_path} flags=(attach_disconnected) {
 
   @{exec_path} mr,
 
-  @{bin}/gpg{2,} rCx -> gpg,
+  profile gpg @{bin}/gpg{2,} rCx -> gpg,
 
   owner @{user_passwordstore_dirs}/{,**} r,
   owner @{HOME}/.mozilla/firefox{,-esr}/@{rand8}.*/.parentlock rw,
@@ -42,7 +42,7 @@ profile browserpass @{exec_path} flags=(attach_disconnected) {
 
     capability dac_read_search,
 
-    @{bin}/gpg{,2}    mr,
+    profile gpg @{bin}/gpg{,2}    mr,
 
     owner @{user_gpg_dirs}/ rw,
     owner @{user_gpg_dirs}/** rwlk -> @{user_gpg_dirs}/**,

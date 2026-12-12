@@ -32,7 +32,7 @@ profile kernel @{exec_path} {
   @{bin}/touch      rix,
   @{bin}/tr         rix,
   @{bin}/uname      rix,
-  @{bin}/which{,.debianutils}  rix,
+  profile which @{bin}/which{,.debianutils}  rix,
 
   @{bin}/apt-config               rPx,
   @{bin}/bootctl                  rPx,

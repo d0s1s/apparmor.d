@@ -15,7 +15,7 @@ profile im-launch @{exec_path} {
   @{sh_path}                   rix,
   @{bin}/dpkg-query            rpx,
   @{bin}/env                   rix,
-  @{bin}/gettext{,.sh}         rix,
+  profile gettext @{bin}/gettext{,.sh}         rix,
   @{bin}/gnome-session         rix,
   @{lib}/gnome-session-binary  rPx,
   @{bin}/gsettings             rPx,

@@ -39,7 +39,7 @@ profile ucf @{exec_path} {
   @{bin}/stat           rix,
   @{bin}/stty           rix,
   @{bin}/tr             rix,
-  @{bin}/which{,.debianutils}  rix,
+  profile which @{bin}/which{,.debianutils}  rix,
 
   @{bin}/dpkg-query     rpx,
   @{bin}/dpkg-divert    rPx,

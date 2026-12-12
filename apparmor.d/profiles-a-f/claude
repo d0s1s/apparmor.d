@@ -54,7 +54,7 @@ profile claude @{exec_path} flags=(attach_disconnected) {
   @{bin}/env                    m,
   @{bin}/rg                    ix,
   @{bin}/uname                 ix,
-  @{bin}/which{,.debianutils} rix,
+  profile which @{bin}/which{,.debianutils} rix,
 
   # Nodes
   @{bin}/node                             rix,
@@ -238,7 +238,7 @@ profile claude @{exec_path} flags=(attach_disconnected) {
 
     unix (send receive) type=stream peer=(label=claude),
 
-    @{bin}/gpg{,2}  Px -> git//gpg,
+    profile gpg @{bin}/gpg{,2}  Px -> git//gpg,
 
     owner @{HOME}/.claude/ r,
     owner @{HOME}/.claude/** rwlk,

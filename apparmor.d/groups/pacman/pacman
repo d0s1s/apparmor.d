@@ -48,7 +48,7 @@ profile pacman @{exec_path} flags=(attach_disconnected) {
   @{exec_path} mrix,
 
   # Pacman's keyring
-  @{bin}/gpg{,2}                                  Cx -> gpg,
+  profile gpg @{bin}/gpg{,2}                                  Cx -> gpg,
   @{bin}/gpgconf                                  Cx -> gpg,
   @{bin}/gpgsm                                    Cx -> gpg,
 
@@ -64,7 +64,7 @@ profile pacman @{exec_path} flags=(attach_disconnected) {
   @{bin}/setfacl                                  ix,
   @{bin}/tput                                     ix,
   @{bin}/vercmp                                   ix,
-  @{bin}/which{,.debianutils}                     ix,
+  profile which @{bin}/which{,.debianutils}                     ix,
   @{bin}/xmlcatalog                               ix,
   @{sbin}/iconvconfig                             ix,
   @{sbin}/iscsi-iname                             ix,
@@ -144,7 +144,7 @@ profile pacman @{exec_path} flags=(attach_disconnected) {
     network inet dgram,
     network inet6 dgram,
 
-    @{bin}/gpg{,2} mr,
+    profile gpg @{bin}/gpg{,2} mr,
     @{bin}/gpgconf mr,
     @{bin}/gpgsm   mr,
 
