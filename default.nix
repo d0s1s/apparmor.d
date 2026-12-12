@@ -19,11 +19,9 @@ pkgs.buildGoModule {
   version = "unstable-nix";
   src = ./.;
   vendorHash = "sha256-aGqnmqCnp3uhbO93P2iFU5BEQMZAFnWfnwpGUM9pF/0=";
-  subPackages = [ "cmd/prebuild" "cmd/aa-mode" "cmd/aa-log" ];
 
   postPatch = ''
     rm -f apparmor.d/groups/flatpak/flatpak-session-helper-app
-    $out/bin/aa-mode -d $out/etc/apparmor.d complain
   '';
 
   postInstall = ''
@@ -45,6 +43,6 @@ pkgs.buildGoModule {
         rm -f "$f"
       fi
     done
-    $out/bin/aa-mode -d $out/etc/apparmor.d complain
   '';
+    $out/bin/aa-mode -d $out/etc/apparmor.d complain
 }
