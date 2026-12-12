@@ -31,6 +31,7 @@ pkgs.buildGoModule {
     cp -r .build/apparmor.d/abstractions $out/etc/apparmor.d/
     cp -r .build/apparmor.d/tunables $out/etc/apparmor.d/
     cp -r .build/apparmor.d/mappings $out/etc/apparmor.d/
+    cp -r .build/apparmor.d/abi $out/etc/apparmor.d/ 2>/dev/null || cp -r apparmor.d/abi $out/etc/apparmor.d/
     find .build/apparmor.d -type f -not -path "*/abstractions/*" -not -path "*/tunables/*" -not -path "*/mappings/*" -exec cp {} $out/etc/apparmor.d/ \;
 
     rm -f $out/etc/apparmor.d/hostname
