@@ -19,7 +19,5 @@ pkgs.buildGoModule {
     cp -r .build/apparmor.d/tunables $out/etc/apparmor.d/
     find .build/apparmor.d -maxdepth 2 -type f -exec cp {} $out/etc/apparmor.d/ \;
     rm -f $out/etc/apparmor.d/hostname
-    find $out/etc/apparmor.d -maxdepth 1 -type f -exec sed -i -E \
-      "s|^(profile [^\{]+flags=\()([^\)]+)\)|\1complain,\2)|g; s|^(profile [^\{]+)\{|\1 flags=(complain) {|g" {} +
   '';
 }
