@@ -4,7 +4,7 @@ let
   incompatibleProfiles = [
     "bitwarden" "claude" "claude-desktop" "discord" "element-desktop"
     "freetube" "labwc" "linuxqq" "mono-sgen" "openbox" "protonmail"
-    "session-desktop" "signal-desktop" "spotify" "sudo" "sudo-rs"
+    "session-desktop" "signal-desktop" "spotify" "su" "sudo" "sudo-rs"
     "superproductivity" "su-rs" "torsocks" "vesktop" "wechat"
     "wechat-appimage" "wechat-universal" "xinit"
     "baloorunner" "child-open-any" "code" "code-extensions" "code-shells"
