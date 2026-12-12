@@ -26,18 +26,20 @@
           selectedProfiles =
             if cfg.profiles == [ ] then allProfiles
             else builtins.filter (p: builtins.elem p cfg.profiles) allProfiles;
+          complainProfiles = builtins.filter (p: !(builtins.elem p cfg.enforce)) selectedProfiles;
+          enforceProfiles = builtins.filter (p: builtins.elem p cfg.enforce) selectedProfiles;
         in {
           options.services.apparmor-d = {
             enable = lib.mkEnableOption "roddhjav/apparmor.d profiles for NixOS";
-            state = lib.mkOption {
-              type = lib.types.enum [ "complain" "enforce" ];
-              default = "complain";
-              description = "Default state for loaded profiles.";
-            };
             profiles = lib.mkOption {
               type = lib.types.listOf lib.types.str;
               default = [ ];
-              description = "Optional whitelist of profile names to load (empty loads all).";
+              description = "Whitelist of profiles to load (empty loads all ~813 profiles).";
+            };
+            enforce = lib.mkOption {
+              type = lib.types.listOf lib.types.str;
+              default = [ ];
+              description = "List of clean profiles to switch from complain to enforce mode.";
             };
           };
 
@@ -46,13 +48,28 @@
             security.apparmor = {
               enable = true;
               packages = [ apparmor-d-pkg ];
-              policies = builtins.listToAttrs (map (name: {
-                inherit name;
-                value = {
-                  state = cfg.state;
-                  path = "${profileDir}/${name}";
-                };
-              }) selectedProfiles);
+            };
+
+            # Carga rápida en lote con caché persistente en /var/cache/apparmor
+            systemd.services.apparmor = {
+              before = [ "sysinit.target" ];
+              serviceConfig = {
+                StateDirectory = "apparmor";
+                CacheDirectory = "apparmor";
+                ExecStart = lib.mkAfter [
+                  "${pkgs.writeShellScript "load-apparmor-d" ''
+                    mkdir -p /var/cache/apparmor
+                    ${lib.optionalString (complainProfiles != [ ]) ''
+                      ${pkgs.apparmor-parser}/bin/apparmor_parser --replace --complain --write-cache --cache-loc /var/cache/apparmor \
+                        ${lib.concatMapStringsSep " " (p: "${profileDir}/${p}") complainProfiles}
+                    ''}
+                    ${lib.optionalString (enforceProfiles != [ ]) ''
+                      ${pkgs.apparmor-parser}/bin/apparmor_parser --replace --write-cache --cache-loc /var/cache/apparmor \
+                        ${lib.concatMapStringsSep " " (p: "${profileDir}/${p}") enforceProfiles}
+                    ''}
+                  ''}"
+                ];
+              };
             };
           };
         };
