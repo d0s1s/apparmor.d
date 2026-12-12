@@ -6,7 +6,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/gsr-kwin-helper
+@{exec_path} = @{bin}/{.,}gsr-kwin-helper{-wrapped,}
 profile gsr-kwin-helper @{exec_path} {
   include <abstractions/base>
 

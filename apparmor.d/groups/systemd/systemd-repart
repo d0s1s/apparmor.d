@@ -6,7 +6,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/systemd-repart
+@{exec_path} = @{bin}/{.,}systemd-repart{-wrapped,}
 profile systemd-repart @{exec_path} flags=(attach_disconnected) {
   include <abstractions/base>
   include <abstractions/consoles>

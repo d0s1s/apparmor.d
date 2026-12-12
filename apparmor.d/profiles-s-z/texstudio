@@ -6,7 +6,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/texstudio
+@{exec_path} = @{bin}/{.,}texstudio{-wrapped,}
 profile texstudio @{exec_path} {
   include <abstractions/base>
   include <abstractions/dconf-write>

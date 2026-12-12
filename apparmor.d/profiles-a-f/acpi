@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/acpi
+@{exec_path} = @{bin}/{.,}acpi{-wrapped,}
 profile acpi @{exec_path} flags=(complain) {
   include <abstractions/base>
   include <abstractions/sys/power-supply>

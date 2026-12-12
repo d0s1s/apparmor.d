@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/qnapi
+@{exec_path} = @{bin}/{.,}qnapi{-wrapped,}
 profile qnapi @{exec_path} {
   include <abstractions/base>
   include <abstractions/desktop>

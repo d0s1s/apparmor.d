@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/vnstatd
+@{exec_path} = @{bin}/{.,}vnstatd{-wrapped,}
 profile vnstatd @{exec_path} {
   include <abstractions/base>
 

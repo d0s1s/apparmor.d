@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/cawbird
+@{exec_path} = @{bin}/{.,}cawbird{-wrapped,}
 profile cawbird @{exec_path} {
   include <abstractions/base>
   include <abstractions/audio-client>

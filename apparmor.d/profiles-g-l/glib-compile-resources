@@ -6,7 +6,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/glib-compile-resources
+@{exec_path} = @{bin}/{.,}glib-compile-resources{-wrapped,}
 profile glib-compile-resources @{exec_path} {
   include <abstractions/base>
 

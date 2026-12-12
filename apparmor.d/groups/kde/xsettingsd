@@ -6,7 +6,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/xsettingsd
+@{exec_path} = @{bin}/{.,}xsettingsd{-wrapped,}
 profile xsettingsd @{exec_path} {
   include <abstractions/base>
   include <abstractions/X-strict>

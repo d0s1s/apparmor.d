@@ -6,7 +6,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/gsr-global-hotkeys
+@{exec_path} = @{bin}/{.,}gsr-global-hotkeys{-wrapped,}
 profile gsr-global-hotkeys @{exec_path} {
   include <abstractions/base>
   include <abstractions/input>

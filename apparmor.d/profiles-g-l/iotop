@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/iotop
+@{exec_path} = @{bin}/{.,}iotop{-wrapped,}
 profile iotop @{exec_path} {
   include <abstractions/base>
   include <abstractions/nameservice-strict>

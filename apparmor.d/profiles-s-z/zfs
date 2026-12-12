@@ -6,7 +6,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/zfs
+@{exec_path} = @{bin}/{.,}zfs{-wrapped,}
 profile zfs @{exec_path} {
   include <abstractions/base>
   include <abstractions/consoles>

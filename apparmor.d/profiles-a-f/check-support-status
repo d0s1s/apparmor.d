@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/check-support-status
+@{exec_path} = @{bin}/{.,}check-support-status{-wrapped,}
 profile check-support-status @{exec_path} {
   include <abstractions/base>
   include <abstractions/consoles>

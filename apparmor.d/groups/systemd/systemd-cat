@@ -6,7 +6,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/systemd-cat
+@{exec_path} = @{bin}/{.,}systemd-cat{-wrapped,}
 profile systemd-cat @{exec_path} flags=(attach_disconnected) {
   include <abstractions/base>
   include <abstractions/app-launcher-root>

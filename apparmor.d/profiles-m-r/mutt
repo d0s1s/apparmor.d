@@ -6,7 +6,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/mutt
+@{exec_path} = @{bin}/{.,}mutt{-wrapped,}
 profile mutt @{exec_path} {
   include <abstractions/base>
   include <abstractions/consoles>

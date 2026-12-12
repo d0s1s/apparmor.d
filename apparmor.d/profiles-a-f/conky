@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/conky
+@{exec_path} = @{bin}/{.,}conky{-wrapped,}
 profile conky @{exec_path} {
   include <abstractions/base>
   include <abstractions/consoles>

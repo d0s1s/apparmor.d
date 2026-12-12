@@ -9,7 +9,7 @@ include <tunables/global>
 @{domain} = org.gnome.Contacts
 @{path} = /org/gnome/Contacts
 
-@{exec_path} = @{bin}/gnome-contacts
+@{exec_path} = @{bin}/{.,}gnome-contacts{-wrapped,}
 profile gnome-contacts @{exec_path} flags=(attach_disconnected) {
   include <abstractions/base>
   include <abstractions/common/gnome>

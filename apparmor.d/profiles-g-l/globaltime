@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/globaltime
+@{exec_path} = @{bin}/{.,}globaltime{-wrapped,}
 profile globaltime @{exec_path} {
   include <abstractions/base>
   include <abstractions/desktop>

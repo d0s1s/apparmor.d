@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/utmpdump
+@{exec_path} = @{bin}/{.,}utmpdump{-wrapped,}
 profile utmpdump @{exec_path} {
   include <abstractions/base>
 

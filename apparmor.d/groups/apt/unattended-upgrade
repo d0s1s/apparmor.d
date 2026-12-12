@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/unattended-upgrade
+@{exec_path} = @{bin}/{.,}unattended-upgrade{-wrapped,}
 profile unattended-upgrade @{exec_path} flags=(attach_disconnected) {
   include <abstractions/base>
   include <abstractions/apt>

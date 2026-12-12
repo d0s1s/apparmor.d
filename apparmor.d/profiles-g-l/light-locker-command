@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/light-locker-command
+@{exec_path} = @{bin}/{.,}light-locker-command{-wrapped,}
 profile light-locker-command @{exec_path} {
   include <abstractions/base>
 

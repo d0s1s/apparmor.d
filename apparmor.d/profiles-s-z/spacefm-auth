@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/spacefm-auth
+@{exec_path} = @{bin}/{.,}spacefm-auth{-wrapped,}
 profile spacefm-auth @{exec_path} {
   include <abstractions/base>
 

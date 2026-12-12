@@ -13,7 +13,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/pkgctl
+@{exec_path} = @{bin}/{.,}pkgctl{-wrapped,}
 profile pkgctl @{exec_path} flags=(attach_disconnected,mediate_deleted) {
   include <abstractions/base>
 

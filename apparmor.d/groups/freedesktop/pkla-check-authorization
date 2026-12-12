@@ -6,7 +6,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/pkla-check-authorization
+@{exec_path} = @{bin}/{.,}pkla-check-authorization{-wrapped,}
 profile pkla-check-authorization @{exec_path} {
   include <abstractions/base>
 

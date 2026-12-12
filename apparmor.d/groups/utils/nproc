@@ -6,7 +6,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/nproc
+@{exec_path} = @{bin}/{.,}nproc{-wrapped,}
 profile nproc @{exec_path} flags=(attach_disconnected) {
   include <abstractions/base>
   include <abstractions/cgroup-limits>

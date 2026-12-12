@@ -9,7 +9,7 @@ include <tunables/global>
 @{path} = /com/mattjakeman/ExtensionManager
 @{domain} = com.mattjakeman.ExtensionManager
 
-@{exec_path} = @{bin}/extension-manager
+@{exec_path} = @{bin}/{.,}extension-manager{-wrapped,}
 profile gnome-extension-manager @{exec_path} flags=(attach_disconnected) {
   include <abstractions/base>
   include <abstractions/bus/session/org.freedesktop.portal.Session>

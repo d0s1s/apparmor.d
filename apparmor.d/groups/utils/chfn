@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/chfn
+@{exec_path} = @{bin}/{.,}chfn{-wrapped,}
 profile chfn @{exec_path} {
   include <abstractions/base>
   include <abstractions/authentication>

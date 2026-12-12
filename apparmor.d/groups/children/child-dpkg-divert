@@ -17,7 +17,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/dpkg-divert
+@{exec_path} = @{bin}/{.,}dpkg-divert{-wrapped,}
 profile child-dpkg-divert {
   include <abstractions/base>
 

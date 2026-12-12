@@ -6,7 +6,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/fail2ban-server
+@{exec_path} = @{bin}/{.,}fail2ban-server{-wrapped,}
 profile fail2ban-server @{exec_path} flags=(attach_disconnected) {
   include <abstractions/base>
   include <abstractions/nameservice-strict>

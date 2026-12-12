@@ -8,7 +8,7 @@ include <tunables/global>
 
 @{domain} = org.chromium.Chromium
 
-@{exec_path} = @{bin}/qutebrowser
+@{exec_path} = @{bin}/{.,}qutebrowser{-wrapped,}
 profile qutebrowser @{exec_path} {
   include <abstractions/base>
   include <abstractions/common/chromium>

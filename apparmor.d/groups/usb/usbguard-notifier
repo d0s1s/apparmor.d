@@ -6,7 +6,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/usbguard-notifier
+@{exec_path} = @{bin}/{.,}usbguard-notifier{-wrapped,}
 profile usbguard-notifier @{exec_path} {
   include <abstractions/base>
   include <abstractions/nameservice-strict>

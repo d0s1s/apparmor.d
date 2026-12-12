@@ -9,7 +9,7 @@ include <tunables/global>
 @{domain} = org.gnome.Showtime
 @{path} = /org/gnome/Showtime
 
-@{exec_path} = @{bin}/showtime
+@{exec_path} = @{bin}/{.,}showtime{-wrapped,}
 profile showtime @{exec_path} flags=(attach_disconnected) {
   include <abstractions/base>
   include <abstractions/audio-client>

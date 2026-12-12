@@ -6,7 +6,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/xfce4-clipman-settings
+@{exec_path} = @{bin}/{.,}xfce4-clipman-settings{-wrapped,}
 profile xfce-clipman-settings @{exec_path} {
   include <abstractions/base>
   include <abstractions/bus-session>

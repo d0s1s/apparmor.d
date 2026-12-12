@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/monitorix
+@{exec_path} = @{bin}/{.,}monitorix{-wrapped,}
 profile monitorix @{exec_path} {
   include <abstractions/base>
   include <abstractions/consoles>

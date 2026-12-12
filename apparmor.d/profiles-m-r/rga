@@ -6,7 +6,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/rga
+@{exec_path} = @{bin}/{.,}rga{-wrapped,}
 profile rga @{exec_path} {
   include <abstractions/base>
 

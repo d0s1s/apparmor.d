@@ -6,7 +6,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/img2txt
+@{exec_path} = @{bin}/{.,}img2txt{-wrapped,}
 profile img2txt @{exec_path} {
   include <abstractions/base>
   include <abstractions/user-read-strict>

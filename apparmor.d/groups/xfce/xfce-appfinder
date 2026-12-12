@@ -6,7 +6,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/xfce4-appfinder
+@{exec_path} = @{bin}/{.,}xfce4-appfinder{-wrapped,}
 profile xfce-appfinder @{exec_path} {
   include <abstractions/base>
   include <abstractions/app-launcher-user>

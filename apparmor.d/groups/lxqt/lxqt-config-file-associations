@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/lxqt-config-file-associations
+@{exec_path} = @{bin}/{.,}lxqt-config-file-associations{-wrapped,}
 profile lxqt-config-file-associations @{exec_path} {
   include <abstractions/base>
   include <abstractions/lxqt>

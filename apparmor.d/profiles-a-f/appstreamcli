@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/appstreamcli
+@{exec_path} = @{bin}/{.,}appstreamcli{-wrapped,}
 profile appstreamcli @{exec_path} {
   include <abstractions/base>
   include <abstractions/consoles>

@@ -6,7 +6,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/sanoid
+@{exec_path} = @{bin}/{.,}sanoid{-wrapped,}
 profile sanoid @{exec_path} flags=(complain) {
   include <abstractions/base>
   include <abstractions/perl>

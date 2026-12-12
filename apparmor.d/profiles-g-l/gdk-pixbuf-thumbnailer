@@ -6,7 +6,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/gdk-pixbuf-thumbnailer
+@{exec_path} = @{bin}/{.,}gdk-pixbuf-thumbnailer{-wrapped,}
 profile gdk-pixbuf-thumbnailer @{exec_path} {
   include <abstractions/base>
 

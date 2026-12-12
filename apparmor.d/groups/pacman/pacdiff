@@ -6,7 +6,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/pacdiff
+@{exec_path} = @{bin}/{.,}pacdiff{-wrapped,}
 profile pacdiff @{exec_path} flags=(attach_disconnected) {
   include <abstractions/base>
 

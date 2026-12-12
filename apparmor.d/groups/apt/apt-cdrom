@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/apt-cdrom
+@{exec_path} = @{bin}/{.,}apt-cdrom{-wrapped,}
 profile apt-cdrom @{exec_path} flags=(complain) {
   include <abstractions/base>
   include <abstractions/apt>

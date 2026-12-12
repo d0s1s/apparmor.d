@@ -6,7 +6,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/metadata-cleaner
+@{exec_path} = @{bin}/{.,}metadata-cleaner{-wrapped,}
 profile metadata-cleaner @{exec_path} flags=(attach_disconnected) {
   include <abstractions/base>
   include <abstractions/common/gnome>

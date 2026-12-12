@@ -6,7 +6,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/wg-quick
+@{exec_path} = @{bin}/{.,}wg-quick{-wrapped,}
 profile wg-quick @{exec_path} flags=(attach_disconnected) {
   include <abstractions/base>
   include <abstractions/bus-system>

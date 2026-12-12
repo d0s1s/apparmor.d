@@ -10,7 +10,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/kcminit
+@{exec_path} = @{bin}/{.,}kcminit{-wrapped,}
 profile kcminit @{exec_path} {
   include <abstractions/base>
   include <abstractions/bus-session>

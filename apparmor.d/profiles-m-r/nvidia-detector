@@ -6,7 +6,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} =  @{bin}/nvidia-detector
+@{exec_path} =  @{bin}/{.,}nvidia-detector{-wrapped,}
 profile nvidia-detector @{exec_path} {
   include <abstractions/base>
 

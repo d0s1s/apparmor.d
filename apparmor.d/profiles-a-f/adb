@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path}  = @{bin}/adb
+@{exec_path}  = @{bin}/{.,}adb{-wrapped,}
 @{exec_path} += @{lib}/android-sdk/platform-tools/adb
 profile adb @{exec_path} flags=(attach_disconnected) {
   include <abstractions/base>

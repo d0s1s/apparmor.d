@@ -9,7 +9,7 @@ include <tunables/global>
 @{domain} = org.gnome.Console
 @{path}=/com/gnome/Console
 
-@{exec_path} = @{bin}/kgx
+@{exec_path} = @{bin}/{.,}kgx{-wrapped,}
 profile kgx @{exec_path} flags=(attach_disconnected) {
   include <abstractions/base>
   include <abstractions/consoles>

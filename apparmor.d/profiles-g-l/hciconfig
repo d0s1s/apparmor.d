@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/hciconfig
+@{exec_path} = @{bin}/{.,}hciconfig{-wrapped,}
 profile hciconfig @{exec_path} {
   include <abstractions/base>
 

@@ -6,7 +6,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/deb-systemd-invoke
+@{exec_path} = @{bin}/{.,}deb-systemd-invoke{-wrapped,}
 profile deb-systemd-invoke @{exec_path} {
   include <abstractions/base>
   include <abstractions/app/systemctl>

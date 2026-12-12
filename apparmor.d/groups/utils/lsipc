@@ -6,7 +6,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/lsipc
+@{exec_path} = @{bin}/{.,}lsipc{-wrapped,}
 profile lsipc @{exec_path} {
   include <abstractions/base>
   include <abstractions/consoles>

@@ -6,7 +6,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/software-properties-gtk
+@{exec_path} = @{bin}/{.,}software-properties-gtk{-wrapped,}
 profile software-properties-gtk @{exec_path} flags=(attach_disconnected) {
   include <abstractions/base>
   include <abstractions/apt>

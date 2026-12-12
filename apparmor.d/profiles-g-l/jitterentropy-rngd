@@ -6,7 +6,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/jitterentropy-rngd
+@{exec_path} = @{bin}/{.,}jitterentropy-rngd{-wrapped,}
 profile jitterentropy-rngd @{exec_path} {
   include <abstractions/base>
 

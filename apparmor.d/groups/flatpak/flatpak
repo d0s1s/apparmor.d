@@ -98,7 +98,7 @@ include <tunables/global>
 
 @{appid} = @{word}.@{word}.@{word}{,.@{word}}
 
-@{exec_path} = @{bin}/flatpak
+@{exec_path} = @{bin}/{.,}flatpak{-wrapped,}
 profile flatpak @{exec_path} flags=(attach_disconnected,mediate_deleted) {
   include <abstractions/base>
   include <abstractions/accessibility>

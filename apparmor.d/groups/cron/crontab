@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/crontab
+@{exec_path} = @{bin}/{.,}crontab{-wrapped,}
 profile crontab @{exec_path} {
   include <abstractions/base>
   include <abstractions/authentication>

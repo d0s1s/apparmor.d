@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/gpasswd
+@{exec_path} = @{bin}/{.,}gpasswd{-wrapped,}
 profile gpasswd @{exec_path} flags=(attach_disconnected) {
   include <abstractions/base>
   include <abstractions/consoles>

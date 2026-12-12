@@ -25,7 +25,7 @@ include <tunables/global>
 @{domain} += org.gnome.Shell.Notifications org.gnome.Shell.Screencast
 @{path} = /org/gnome/Shell/Extensions
 
-@{exec_path} = @{bin}/gjs-console
+@{exec_path} = @{bin}/{.,}gjs-console{-wrapped,}
 profile gjs @{exec_path} flags=(attach_disconnected) {
   include <abstractions/base>
   include <abstractions/bus/session/org.gnome.Shell.Introspect>

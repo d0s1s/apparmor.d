@@ -6,7 +6,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/iwctl
+@{exec_path} = @{bin}/{.,}iwctl{-wrapped,}
 profile iwctl @{exec_path} {
   include <abstractions/base>
 

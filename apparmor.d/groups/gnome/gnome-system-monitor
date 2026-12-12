@@ -9,7 +9,7 @@ include <tunables/global>
 @{domain} = org.gnome.SystemMonitor
 @{path} = /org/gnome/SystemMonitor
 
-@{exec_path} = @{bin}/gnome-system-monitor
+@{exec_path} = @{bin}/{.,}gnome-system-monitor{-wrapped,}
 profile gnome-system-monitor @{exec_path} flags=(attach_disconnected) {
   include <abstractions/base>
   include <abstractions/bus/session/org.gtk.Private.RemoteVolumeMonitor>

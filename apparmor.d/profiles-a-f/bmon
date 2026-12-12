@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/bmon
+@{exec_path} = @{bin}/{.,}bmon{-wrapped,}
 profile bmon @{exec_path} {
   include <abstractions/base>
 

@@ -6,7 +6,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/systemd-dissect
+@{exec_path} = @{bin}/{.,}systemd-dissect{-wrapped,}
 profile systemd-dissect @{exec_path} flags=(attach_disconnected) {
   include <abstractions/base>
   include <abstractions/consoles>

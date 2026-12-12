@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/lxqt-config-printer
+@{exec_path} = @{bin}/{.,}lxqt-config-printer{-wrapped,}
 profile lxqt-config-printer @{exec_path} {
   include <abstractions/base>
   include <abstractions/lxqt>

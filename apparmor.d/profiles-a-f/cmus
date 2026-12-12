@@ -6,7 +6,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/cmus
+@{exec_path} = @{bin}/{.,}cmus{-wrapped,}
 profile cmus @{exec_path} {
   include <abstractions/base>
   include <abstractions/audio-client>

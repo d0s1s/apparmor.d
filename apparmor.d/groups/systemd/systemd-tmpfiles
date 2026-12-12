@@ -6,7 +6,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/systemd-tmpfiles
+@{exec_path} = @{bin}/{.,}systemd-tmpfiles{-wrapped,}
 profile systemd-tmpfiles @{exec_path} flags=(attach_disconnected) {
   include <abstractions/base>
   include <abstractions/common/systemd>

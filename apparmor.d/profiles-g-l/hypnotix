@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path}  = @{bin}/hypnotix
+@{exec_path}  = @{bin}/{.,}hypnotix{-wrapped,}
 @{exec_path} += @{lib}/hypnotix/hypnotix.py
 profile hypnotix @{exec_path} {
   include <abstractions/base>

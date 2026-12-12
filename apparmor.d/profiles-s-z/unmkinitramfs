@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/unmkinitramfs
+@{exec_path} = @{bin}/{.,}unmkinitramfs{-wrapped,}
 profile unmkinitramfs @{exec_path} {
   include <abstractions/base>
 

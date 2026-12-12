@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/groups
+@{exec_path} = @{bin}/{.,}groups{-wrapped,}
 profile groups @{exec_path} {
   include <abstractions/base>
   include <abstractions/consoles>

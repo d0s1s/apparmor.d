@@ -8,7 +8,7 @@ include <tunables/global>
 
 @{path} = /org/gnome/TextEditor
 
-@{exec_path} = @{bin}/gnome-text-editor
+@{exec_path} = @{bin}/{.,}gnome-text-editor{-wrapped,}
 profile gnome-text-editor @{exec_path} flags=(attach_disconnected) {
   include <abstractions/base>
   include <abstractions/bus/session/org.freedesktop.FileManager1>

@@ -6,7 +6,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/linux-boot-prober
+@{exec_path} = @{bin}/{.,}linux-boot-prober{-wrapped,}
 profile linux-boot-prober @{exec_path} flags=(attach_disconnected) {
   include <abstractions/base>
   include <abstractions/consoles>

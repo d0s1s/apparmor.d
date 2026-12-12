@@ -17,7 +17,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/systemctl
+@{exec_path} = @{bin}/{.,}systemctl{-wrapped,}
 profile child-systemctl flags=(attach_disconnected) {
   include <abstractions/base>
   include <abstractions/bus-system>

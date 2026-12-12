@@ -6,7 +6,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/etckeeper
+@{exec_path} = @{bin}/{.,}etckeeper{-wrapped,}
 profile etckeeper @{exec_path} {
   include <abstractions/base>
   include <abstractions/cgroup-limits>

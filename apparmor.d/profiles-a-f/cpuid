@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/cpuid
+@{exec_path} = @{bin}/{.,}cpuid{-wrapped,}
 profile cpuid @{exec_path} {
   include <abstractions/base>
   include <abstractions/consoles>

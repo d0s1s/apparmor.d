@@ -10,7 +10,7 @@ include <tunables/global>
 @{domain} = org.gnome.keyring
 @{path} = /org/gnome/keyring
 
-@{exec_path} = @{bin}/gnome-keyring-daemon
+@{exec_path} = @{bin}/{.,}gnome-keyring-daemon{-wrapped,}
 profile gnome-keyring-daemon @{exec_path} flags=(attach_disconnected) {
   include <abstractions/base>
   include <abstractions/bus-session>

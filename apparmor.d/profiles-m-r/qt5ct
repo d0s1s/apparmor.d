@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/qt5ct
+@{exec_path} = @{bin}/{.,}qt5ct{-wrapped,}
 profile qt5ct @{exec_path} {
   include <abstractions/base>
   include <abstractions/desktop>

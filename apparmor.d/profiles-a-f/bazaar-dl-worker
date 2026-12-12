@@ -8,7 +8,7 @@ include <tunables/global>
 
 @{path} = /io/github/kolunmi/Bazaar
 
-@{exec_path} = @{bin}/bazaar-dl-worker
+@{exec_path} = @{bin}/{.,}bazaar-dl-worker{-wrapped,}
 profile bazaar-dl-worker @{exec_path} {
   include <abstractions/base>
   include <abstractions/bus-session>

@@ -9,7 +9,7 @@ include <tunables/global>
 @{domain} = org.gnome.Software
 @{path} = /org/gnome/Software
 
-@{exec_path} = @{bin}/gnome-software
+@{exec_path} = @{bin}/{.,}gnome-software{-wrapped,}
 profile gnome-software @{exec_path} flags=(attach_disconnected,mediate_deleted) {
   include <abstractions/base>
   include <abstractions/accounts-observe>

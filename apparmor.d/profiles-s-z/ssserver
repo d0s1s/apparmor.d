@@ -9,7 +9,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/ssserver
+@{exec_path} = @{bin}/{.,}ssserver{-wrapped,}
 profile ssserver @{exec_path} {
   include <abstractions/base>
   include <abstractions/nameservice-strict>

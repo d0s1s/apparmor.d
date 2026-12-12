@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/aptitude-changelog-parser
+@{exec_path} = @{bin}/{.,}aptitude-changelog-parser{-wrapped,}
 profile aptitude-changelog-parser @{exec_path} {
   include <abstractions/base>
   include <abstractions/perl>

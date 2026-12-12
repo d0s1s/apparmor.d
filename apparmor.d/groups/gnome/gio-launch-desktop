@@ -13,7 +13,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path}  = @{bin}/gio
+@{exec_path}  = @{bin}/{.,}gio{-wrapped,}
 @{exec_path} += @{bin}/gio-launch-desktop @{lib}/gio-launch-desktop
 @{exec_path} += @{lib}/@{multiarch}/glib-@{version}/gio-launch-desktop
 profile gio-launch-desktop @{exec_path} flags=(attach_disconnected) {

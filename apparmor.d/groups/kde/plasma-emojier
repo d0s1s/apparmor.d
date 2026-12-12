@@ -6,7 +6,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/plasma-emojier
+@{exec_path} = @{bin}/{.,}plasma-emojier{-wrapped,}
 profile plasma-emojier @{exec_path} {
   include <abstractions/base>
   include <abstractions/common/kde>

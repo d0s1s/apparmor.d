@@ -9,7 +9,7 @@ include <tunables/global>
 
 @{export_ext} = shortcuts pdf
 
-@{exec_path} = @{bin}/konsole
+@{exec_path} = @{bin}/{.,}konsole{-wrapped,}
 profile konsole @{exec_path} flags=(attach_disconnected,mediate_deleted) {
   include <abstractions/base>
   include <abstractions/audio-client>

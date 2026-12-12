@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/obex-folder-listing
+@{exec_path} = @{bin}/{.,}obex-folder-listing{-wrapped,}
 profile obex-folder-listing @{exec_path} {
   include <abstractions/base>
   include <abstractions/private-files-strict>

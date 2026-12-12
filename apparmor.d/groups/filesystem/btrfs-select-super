@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/btrfs-select-super
+@{exec_path} = @{bin}/{.,}btrfs-select-super{-wrapped,}
 profile btrfs-select-super @{exec_path} {
   include <abstractions/base>
   include <abstractions/disks-write>

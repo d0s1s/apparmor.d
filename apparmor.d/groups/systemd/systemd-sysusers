@@ -6,7 +6,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/systemd-sysusers
+@{exec_path} = @{bin}/{.,}systemd-sysusers{-wrapped,}
 profile systemd-sysusers @{exec_path} flags=(attach_disconnected) {
   include <abstractions/base>
   include <abstractions/consoles>

@@ -6,7 +6,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/briar-desktop
+@{exec_path} = @{bin}/{.,}briar-desktop{-wrapped,}
 profile briar-desktop @{exec_path} {
   include <abstractions/audio-client>
   include <abstractions/base>

@@ -6,7 +6,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/uptimed
+@{exec_path} = @{bin}/{.,}uptimed{-wrapped,}
 profile uptimed @{exec_path} {
   include <abstractions/base>
 

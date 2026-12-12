@@ -6,7 +6,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/ubuntu-advantage
+@{exec_path} = @{bin}/{.,}ubuntu-advantage{-wrapped,}
 profile ubuntu-advantage @{exec_path} {
   include <abstractions/base>
   include <abstractions/apt>

@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/arandr
+@{exec_path} = @{bin}/{.,}arandr{-wrapped,}
 profile arandr @{exec_path} {
   include <abstractions/base>
   include <abstractions/desktop>

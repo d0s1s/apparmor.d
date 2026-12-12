@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/tasksel
+@{exec_path} = @{bin}/{.,}tasksel{-wrapped,}
 profile tasksel @{exec_path} flags=(complain) {
   include <abstractions/base>
   include <abstractions/common/debconf>

@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/dpkg-genchanges
+@{exec_path} = @{bin}/{.,}dpkg-genchanges{-wrapped,}
 profile dpkg-genchanges @{exec_path} flags=(complain) {
   include <abstractions/base>
   include <abstractions/consoles>

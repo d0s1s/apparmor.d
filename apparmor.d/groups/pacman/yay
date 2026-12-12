@@ -6,7 +6,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/yay
+@{exec_path} = @{bin}/{.,}yay{-wrapped,}
 profile yay @{exec_path} {
   include <abstractions/base>
   include <abstractions/consoles>

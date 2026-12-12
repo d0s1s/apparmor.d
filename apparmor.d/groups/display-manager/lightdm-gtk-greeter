@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/lightdm-gtk-greeter
+@{exec_path} = @{bin}/{.,}lightdm-gtk-greeter{-wrapped,}
 profile lightdm-gtk-greeter @{exec_path} {
   include <abstractions/base>
   include <abstractions/desktop>

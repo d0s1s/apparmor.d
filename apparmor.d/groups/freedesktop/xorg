@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path}  = @{bin}/X
+@{exec_path}  = @{bin}/{.,}X{-wrapped,}
 @{exec_path} += @{bin}/Xorg{,.bin}
 @{exec_path} += @{lib}/Xorg{,.wrap}
 @{exec_path} += @{lib}/xorg/Xorg{,.wrap}

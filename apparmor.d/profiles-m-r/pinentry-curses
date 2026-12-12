@@ -6,7 +6,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/pinentry-curses
+@{exec_path} = @{bin}/{.,}pinentry-curses{-wrapped,}
 profile pinentry-curses @{exec_path} {
   include <abstractions/base>
   include <abstractions/consoles>

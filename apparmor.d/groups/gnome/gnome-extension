@@ -11,7 +11,7 @@ include <tunables/global>
 @{share_dirs}  = /usr/share/gnome-shell/extensions/
 @{share_dirs} += @{user_share_dirs}/gnome-shell/extensions/
 
-@{exec_path} = @{bin}/gjs-console
+@{exec_path} = @{bin}/{.,}gjs-console{-wrapped,}
 profile gnome-extension {
   include <abstractions/base>
   include <abstractions/accessibility>

@@ -6,7 +6,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/startxfce4
+@{exec_path} = @{bin}/{.,}startxfce4{-wrapped,}
 profile startxfce @{exec_path} {
   include <abstractions/base>
   include <abstractions/consoles>

@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path}  = @{bin}/virt-manager
+@{exec_path}  = @{bin}/{.,}virt-manager{-wrapped,}
 @{exec_path} += /usr/share/virt-manager/virt-manager
 profile virt-manager @{exec_path} flags=(attach_disconnected) {
   include <abstractions/base>

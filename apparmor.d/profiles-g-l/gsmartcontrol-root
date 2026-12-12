@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/gsmartcontrol-root
+@{exec_path} = @{bin}/{.,}gsmartcontrol-root{-wrapped,}
 profile gsmartcontrol-root @{exec_path} {
   include <abstractions/base>
   include <abstractions/consoles>

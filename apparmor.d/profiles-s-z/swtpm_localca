@@ -6,7 +6,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/swtpm_localca
+@{exec_path} = @{bin}/{.,}swtpm_localca{-wrapped,}
 profile swtpm_localca @{exec_path} {
   include <abstractions/base>
   include <abstractions/nameservice-strict>

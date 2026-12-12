@@ -10,7 +10,7 @@ include <tunables/global>
 @{profile_app} = fbwrap
 @{profile_dbus} = xdg-dbus-proxy
 
-@{exec_path} = @{bin}/bwrap
+@{exec_path} = @{bin}/{.,}bwrap{-wrapped,}
 profile fbwrap flags=(attach_disconnected,mediate_deleted) {
   include <abstractions/base>
   include <abstractions/app/flatpak>

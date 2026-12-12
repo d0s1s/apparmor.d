@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/plocate-build
+@{exec_path} = @{bin}/{.,}plocate-build{-wrapped,}
 profile plocate-build @{exec_path} {
   include <abstractions/base>
 

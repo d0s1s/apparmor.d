@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/openbox
+@{exec_path} = @{bin}/{.,}openbox{-wrapped,}
 profile openbox @{exec_path} {
   include <abstractions/base>
   include <abstractions/fonts-strict>

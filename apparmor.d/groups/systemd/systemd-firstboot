@@ -6,7 +6,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/systemd-firstboot
+@{exec_path} = @{bin}/{.,}systemd-firstboot{-wrapped,}
 profile systemd-firstboot @{exec_path} flags=(attach_disconnected) {
   include <abstractions/base>
 

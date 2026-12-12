@@ -6,7 +6,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/akonadi_ical_resource
+@{exec_path} = @{bin}/{.,}akonadi_ical_resource{-wrapped,}
 profile akonadi_ical_resource @{exec_path} {
   include <abstractions/base>
   include <abstractions/graphics>

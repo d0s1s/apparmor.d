@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/ntfsmove
+@{exec_path} = @{bin}/{.,}ntfsmove{-wrapped,}
 profile ntfsmove @{exec_path} {
   include <abstractions/base>
   include <abstractions/disks-write>

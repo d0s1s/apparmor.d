@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/sdcv
+@{exec_path} = @{bin}/{.,}sdcv{-wrapped,}
 profile sdcv @{exec_path} {
   include <abstractions/base>
 

@@ -6,7 +6,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/xdg-dbus-proxy
+@{exec_path} = @{bin}/{.,}xdg-dbus-proxy{-wrapped,}
 profile xdg-dbus-proxy @{exec_path} flags=(attach_disconnected) {
   include <abstractions/base>
   include <abstractions/accessibility>

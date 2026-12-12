@@ -6,7 +6,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/pdfsig
+@{exec_path} = @{bin}/{.,}pdfsig{-wrapped,}
 profile pdfsig @{exec_path} {
   include <abstractions/base>
   include <abstractions/ssl_certs>

@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/avahi-set-host-name
+@{exec_path} = @{bin}/{.,}avahi-set-host-name{-wrapped,}
 profile avahi-set-host-name @{exec_path} {
   include <abstractions/base>
   include <abstractions/bus/system/org.freedesktop.Avahi.HostNameResolver>

@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/hddtemp
+@{exec_path} = @{bin}/{.,}hddtemp{-wrapped,}
 profile hddtemp @{exec_path} {
   include <abstractions/base>
   include <abstractions/disks-read>

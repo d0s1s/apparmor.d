@@ -6,7 +6,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/xwaylandvideobridge
+@{exec_path} = @{bin}/{.,}xwaylandvideobridge{-wrapped,}
 profile xwaylandvideobridge @{exec_path} {
   include <abstractions/base>
   include <abstractions/graphics>

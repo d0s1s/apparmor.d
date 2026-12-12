@@ -6,7 +6,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/plasma-login-wallpaper
+@{exec_path} = @{bin}/{.,}plasma-login-wallpaper{-wrapped,}
 profile plasma-login-wallpaper @{exec_path} {
   include <abstractions/base>
   include <abstractions/common/kde>

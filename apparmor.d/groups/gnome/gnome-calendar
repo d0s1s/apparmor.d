@@ -9,7 +9,7 @@ include <tunables/global>
 @{domain} = org.gnome.Calendar
 @{path} = /org/gnome/Calendar
 
-@{exec_path} = @{bin}/gnome-calendar
+@{exec_path} = @{bin}/{.,}gnome-calendar{-wrapped,}
 profile gnome-calendar @{exec_path} flags=(attach_disconnected) {
   include <abstractions/base>
   include <abstractions/bus/system/org.freedesktop.login1>

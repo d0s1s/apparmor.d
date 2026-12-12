@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/coredumpctl
+@{exec_path} = @{bin}/{.,}coredumpctl{-wrapped,}
 profile coredumpctl @{exec_path} {
   include <abstractions/base>
   include <abstractions/bus-system>

@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/apt-mark
+@{exec_path} = @{bin}/{.,}apt-mark{-wrapped,}
 profile apt-mark @{exec_path} {
   include <abstractions/base>
   include <abstractions/apt>

@@ -6,7 +6,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/wl-copy
+@{exec_path} = @{bin}/{.,}wl-copy{-wrapped,}
 profile wl-copy @{exec_path} flags=(attach_disconnected) {
   include <abstractions/base>
   include <abstractions/consoles>

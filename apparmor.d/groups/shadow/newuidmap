@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/newuidmap
+@{exec_path} = @{bin}/{.,}newuidmap{-wrapped,}
 profile newuidmap @{exec_path} {
   include <abstractions/base>
   include <abstractions/consoles>

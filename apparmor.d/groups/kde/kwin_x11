@@ -10,7 +10,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/kwin_x11
+@{exec_path} = @{bin}/{.,}kwin_x11{-wrapped,}
 profile kwin_x11 @{exec_path} {
   include <abstractions/base>
   include <abstractions/audio-client>

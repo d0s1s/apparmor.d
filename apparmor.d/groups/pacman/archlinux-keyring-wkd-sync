@@ -6,7 +6,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/archlinux-keyring-wkd-sync
+@{exec_path} = @{bin}/{.,}archlinux-keyring-wkd-sync{-wrapped,}
 profile archlinux-keyring-wkd-sync @{exec_path} flags=(attach_disconnected) {
   include <abstractions/base>
   include <abstractions/nameservice-strict>

@@ -6,7 +6,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/timedatectl
+@{exec_path} = @{bin}/{.,}timedatectl{-wrapped,}
 profile timedatectl @{exec_path} {
   include <abstractions/base>
   include <abstractions/bus-system>

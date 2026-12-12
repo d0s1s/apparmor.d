@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/apt-show-versions
+@{exec_path} = @{bin}/{.,}apt-show-versions{-wrapped,}
 profile apt-show-versions @{exec_path} {
   include <abstractions/base>
   include <abstractions/apt>

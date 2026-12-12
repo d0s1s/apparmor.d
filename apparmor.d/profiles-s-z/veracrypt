@@ -6,7 +6,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/veracrypt
+@{exec_path} = @{bin}/{.,}veracrypt{-wrapped,}
 profile veracrypt @{exec_path} flags=(attach_disconnected) {
   include <abstractions/base>
   include <abstractions/audio-client>

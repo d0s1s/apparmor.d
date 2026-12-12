@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/smplayer
+@{exec_path} = @{bin}/{.,}smplayer{-wrapped,}
 profile smplayer @{exec_path} {
   include <abstractions/base>
   include <abstractions/audio-client>

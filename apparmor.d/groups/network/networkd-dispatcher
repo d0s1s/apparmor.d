@@ -6,7 +6,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/networkd-dispatcher
+@{exec_path} = @{bin}/{.,}networkd-dispatcher{-wrapped,}
 profile networkd-dispatcher @{exec_path} {
   include <abstractions/base>
   include <abstractions/bus-system>

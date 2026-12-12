@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/pkttyagent
+@{exec_path} = @{bin}/{.,}pkttyagent{-wrapped,}
 profile pkttyagent @{exec_path} {
   include <abstractions/base>
   include <abstractions/bus-system>

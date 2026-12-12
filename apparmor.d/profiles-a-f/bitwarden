@@ -12,7 +12,7 @@ include <tunables/global>
 @{config_dirs} = @{user_config_dirs}/@{name}
 @{cache_dirs} = @{user_cache_dirs}/@{name} @{user_cache_dirs}/com.bitwarden.desktop
 
-@{exec_path} = @{bin}/bitwarden-desktop
+@{exec_path} = @{bin}/{.,}bitwarden-desktop{-wrapped,}
 profile bitwarden @{exec_path} flags=(attach_disconnected) {
   include <abstractions/base>
   include <abstractions/common/electron>

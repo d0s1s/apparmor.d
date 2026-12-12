@@ -12,7 +12,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/exo-open
+@{exec_path} = @{bin}/{.,}exo-open{-wrapped,}
 profile exo-open @{exec_path} {
   include <abstractions/base>
   include <abstractions/app/open>

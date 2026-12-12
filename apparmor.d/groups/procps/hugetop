@@ -6,7 +6,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/hugetop
+@{exec_path} = @{bin}/{.,}hugetop{-wrapped,}
 profile hugetop @{exec_path} {
   include <abstractions/base>
   include <abstractions/consoles>

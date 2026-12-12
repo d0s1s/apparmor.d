@@ -6,7 +6,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/smbspool
+@{exec_path} = @{bin}/{.,}smbspool{-wrapped,}
 profile smbspool @{exec_path} {
   include <abstractions/base>
 

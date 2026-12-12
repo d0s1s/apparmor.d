@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/obexfs
+@{exec_path} = @{bin}/{.,}obexfs{-wrapped,}
 profile obexfs @{exec_path} {
   include <abstractions/base>
 

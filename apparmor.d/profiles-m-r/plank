@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/plank
+@{exec_path} = @{bin}/{.,}plank{-wrapped,}
 profile plank @{exec_path} {
   include <abstractions/base>
   include <abstractions/app-launcher-user>

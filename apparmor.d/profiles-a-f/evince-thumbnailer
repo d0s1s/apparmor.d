@@ -6,7 +6,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/evince-thumbnailer
+@{exec_path} = @{bin}/{.,}evince-thumbnailer{-wrapped,}
 profile evince-thumbnailer @{exec_path} flags=(attach_disconnected) {
   include <abstractions/base>
   include <abstractions/mime>

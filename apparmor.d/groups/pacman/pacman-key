@@ -6,7 +6,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/pacman-key
+@{exec_path} = @{bin}/{.,}pacman-key{-wrapped,}
 profile pacman-key @{exec_path} {
   include <abstractions/base>
   include <abstractions/consoles>

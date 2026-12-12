@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/querybts
+@{exec_path} = @{bin}/{.,}querybts{-wrapped,}
 profile querybts @{exec_path} {
   include <abstractions/base>
   include <abstractions/apt>

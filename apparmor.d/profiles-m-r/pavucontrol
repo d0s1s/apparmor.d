@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/pavucontrol
+@{exec_path} = @{bin}/{.,}pavucontrol{-wrapped,}
 profile pavucontrol @{exec_path} {
   include <abstractions/base>
   include <abstractions/audio-client>

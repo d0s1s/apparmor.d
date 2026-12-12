@@ -6,7 +6,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/mkinitcpio
+@{exec_path} = @{bin}/{.,}mkinitcpio{-wrapped,}
 profile mkinitcpio @{exec_path} flags=(attach_disconnected) {
   include <abstractions/base>
   include <abstractions/cgroup-limits>

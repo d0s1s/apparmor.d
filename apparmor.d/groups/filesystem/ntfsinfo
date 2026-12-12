@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/ntfsinfo
+@{exec_path} = @{bin}/{.,}ntfsinfo{-wrapped,}
 profile ntfsinfo @{exec_path} {
   include <abstractions/base>
   include <abstractions/disks-read>

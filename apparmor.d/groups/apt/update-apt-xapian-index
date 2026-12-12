@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/update-apt-xapian-index
+@{exec_path} = @{bin}/{.,}update-apt-xapian-index{-wrapped,}
 profile update-apt-xapian-index @{exec_path} {
   include <abstractions/base>
   include <abstractions/apt>

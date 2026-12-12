@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/aptitude-run-state-bundle
+@{exec_path} = @{bin}/{.,}aptitude-run-state-bundle{-wrapped,}
 profile aptitude-run-state-bundle @{exec_path} {
   include <abstractions/base>
   include <abstractions/consoles>

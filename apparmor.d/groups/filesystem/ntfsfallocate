@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/ntfsfallocate
+@{exec_path} = @{bin}/{.,}ntfsfallocate{-wrapped,}
 profile ntfsfallocate @{exec_path} {
   include <abstractions/base>
   include <abstractions/disks-write>

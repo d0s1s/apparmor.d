@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/dhclient-script
+@{exec_path} = @{bin}/{.,}dhclient-script{-wrapped,}
 profile dhclient-script @{exec_path} {
   include <abstractions/base>
   include <abstractions/consoles>

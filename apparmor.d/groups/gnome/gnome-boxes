@@ -8,7 +8,7 @@ include <tunables/global>
 
 @{path} = /org/gnome/Boxes
 
-@{exec_path} = @{bin}/gnome-boxes
+@{exec_path} = @{bin}/{.,}gnome-boxes{-wrapped,}
 profile gnome-boxes @{exec_path} flags=(attach_disconnected) {
   include <abstractions/base>
   include <abstractions/audio-client>

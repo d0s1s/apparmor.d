@@ -13,7 +13,7 @@ include <tunables/global>
 @{name} += ebook-{convert,device,edit,meta,polish,viewer}
 @{name} += fetch-ebook-metadata lrf2lrs lrfviewer lrs2lrf markdown-calibre web2disk
 
-@{exec_path} = @{bin}/calibre-uninstall
+@{exec_path} = @{bin}/{.,}calibre-uninstall{-wrapped,}
 profile calibre-uninstall @{exec_path} {
   include <abstractions/base>
   include <abstractions/consoles>

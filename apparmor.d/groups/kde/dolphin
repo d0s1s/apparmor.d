@@ -8,7 +8,7 @@ include <tunables/global>
 
 @{export_ext} = shortcuts pdf
 
-@{exec_path} = @{bin}/dolphin
+@{exec_path} = @{bin}/{.,}dolphin{-wrapped,}
 profile dolphin @{exec_path} flags=(attach_disconnected,mediate_deleted) {
   include <abstractions/base>
   include <abstractions/app-launcher-user>

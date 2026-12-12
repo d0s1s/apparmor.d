@@ -9,7 +9,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/ssurl
+@{exec_path} = @{bin}/{.,}ssurl{-wrapped,}
 profile ssurl @{exec_path} {
   include <abstractions/base>
   include <abstractions/consoles>

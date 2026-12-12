@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/deborphan
+@{exec_path} = @{bin}/{.,}deborphan{-wrapped,}
 profile deborphan @{exec_path} {
   include <abstractions/base>
 

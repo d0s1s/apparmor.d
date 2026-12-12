@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/ucf
+@{exec_path} = @{bin}/{.,}ucf{-wrapped,}
 profile ucf @{exec_path} {
   include <abstractions/base>
   include <abstractions/common/debconf>

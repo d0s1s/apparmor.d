@@ -6,7 +6,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/tailscale
+@{exec_path} = @{bin}/{.,}tailscale{-wrapped,}
 profile tailscale @{exec_path} {
   include <abstractions/base>
   include <abstractions/nameservice-strict>

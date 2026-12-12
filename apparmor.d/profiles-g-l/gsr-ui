@@ -6,7 +6,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/gsr-ui
+@{exec_path} = @{bin}/{.,}gsr-ui{-wrapped,}
 profile gsr-ui @{exec_path} {
   include <abstractions/base>
   include <abstractions/dconf>

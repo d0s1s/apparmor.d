@@ -6,7 +6,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/ed2k
+@{exec_path} = @{bin}/{.,}ed2k{-wrapped,}
 profile ed2k @{exec_path} {
   include <abstractions/base>
   include <abstractions/consoles>

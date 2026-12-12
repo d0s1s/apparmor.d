@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/ffprobe
+@{exec_path} = @{bin}/{.,}ffprobe{-wrapped,}
 profile ffprobe @{exec_path} {
   include <abstractions/base>
   include <abstractions/consoles>

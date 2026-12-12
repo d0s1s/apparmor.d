@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/gpg-connect-agent
+@{exec_path} = @{bin}/{.,}gpg-connect-agent{-wrapped,}
 profile gpg-connect-agent @{exec_path} {
   include <abstractions/base>
   include <abstractions/consoles>

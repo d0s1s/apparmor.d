@@ -8,7 +8,7 @@ include <tunables/global>
 
 @{lib_dirs} = @{user_share_dirs}/torbrowser/tbb/@{arch}/tor-browser/Browser/ @{HOME}/.tb/tor-browser/Browser/
 
-@{exec_path} = @{bin}/torbrowser-launcher
+@{exec_path} = @{bin}/{.,}torbrowser-launcher{-wrapped,}
 profile torbrowser-launcher @{exec_path} flags=(attach_disconnected) {
   include <abstractions/base>
   include <abstractions/dconf-write>

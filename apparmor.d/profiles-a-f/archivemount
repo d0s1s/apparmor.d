@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path}  = @{bin}/archivemount
+@{exec_path}  = @{bin}/{.,}archivemount{-wrapped,}
 profile archivemount @{exec_path} {
   include <abstractions/base>
 

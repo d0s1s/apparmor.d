@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/debconf-apt-progress
+@{exec_path} = @{bin}/{.,}debconf-apt-progress{-wrapped,}
 profile debconf-apt-progress @{exec_path} flags=(complain) {
   include <abstractions/base>
   include <abstractions/common/debconf>

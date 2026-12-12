@@ -6,7 +6,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/gsr-game-tracker
+@{exec_path} = @{bin}/{.,}gsr-game-tracker{-wrapped,}
 profile gsr-game-tracker @{exec_path} {
   include <abstractions/base>
 

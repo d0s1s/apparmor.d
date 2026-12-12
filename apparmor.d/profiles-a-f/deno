@@ -8,7 +8,7 @@ include <tunables/global>
 
 @{name} = deno
 
-@{exec_path} = @{bin}/deno
+@{exec_path} = @{bin}/{.,}deno{-wrapped,}
 profile deno @{exec_path} {
   include <abstractions/base>
 

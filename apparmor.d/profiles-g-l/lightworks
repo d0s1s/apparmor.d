@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/lightworks
+@{exec_path} = @{bin}/{.,}lightworks{-wrapped,}
 profile lightworks @{exec_path} {
   include <abstractions/base>
 

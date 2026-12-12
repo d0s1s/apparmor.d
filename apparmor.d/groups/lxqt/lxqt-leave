@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/lxqt-leave
+@{exec_path} = @{bin}/{.,}lxqt-leave{-wrapped,}
 profile lxqt-leave @{exec_path} {
   include <abstractions/base>
   include <abstractions/lxqt>

@@ -8,7 +8,7 @@ include <tunables/global>
 
 @{path}=/org/gnome/Extensions
 
-@{exec_path} = @{bin}/gnome-extensions-app
+@{exec_path} = @{bin}/{.,}gnome-extensions-app{-wrapped,}
 profile gnome-extensions-app @{exec_path} flags=(attach_disconnected) {
   include <abstractions/base>
   include <abstractions/common/gnome>

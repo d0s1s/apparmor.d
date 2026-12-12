@@ -6,7 +6,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/iceauth
+@{exec_path} = @{bin}/{.,}iceauth{-wrapped,}
 profile iceauth @{exec_path} {
   include <abstractions/base>
   include <abstractions/X-strict>

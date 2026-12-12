@@ -9,7 +9,7 @@ include <tunables/global>
 @{lib_dirs} = @{lib}/postgresql/@{version}/
 @{bin_dirs} = @{lib_dirs}/bin
 
-@{exec_path} = @{bin}/pg_dropcluster
+@{exec_path} = @{bin}/{.,}pg_dropcluster{-wrapped,}
 profile pg_dropcluster @{exec_path} {
   include <abstractions/base>
   include <abstractions/consoles>

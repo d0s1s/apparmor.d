@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/f3write
+@{exec_path} = @{bin}/{.,}f3write{-wrapped,}
 profile f3write @{exec_path} {
   include <abstractions/base>
 

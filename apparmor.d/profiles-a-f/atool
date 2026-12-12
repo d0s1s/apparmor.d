@@ -6,7 +6,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/atool
+@{exec_path} = @{bin}/{.,}atool{-wrapped,}
 profile atool @{exec_path} {
   include <abstractions/base>
   include <abstractions/nameservice-strict>

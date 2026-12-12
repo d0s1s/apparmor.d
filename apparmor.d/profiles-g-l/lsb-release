@@ -12,7 +12,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/lsb_release
+@{exec_path} = @{bin}/{.,}lsb_release{-wrapped,}
 profile lsb-release @{exec_path} flags=(attach_disconnected) {
   include <abstractions/base>
   include <abstractions/consoles>

@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/lynx
+@{exec_path} = @{bin}/{.,}lynx{-wrapped,}
 profile lynx @{exec_path} {
   include <abstractions/base>
   include <abstractions/mime>

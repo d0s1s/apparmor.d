@@ -6,7 +6,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/pkill
+@{exec_path} = @{bin}/{.,}pkill{-wrapped,}
 profile pkill @{exec_path} {
   include <abstractions/base>
   include <abstractions/app/pgrep>

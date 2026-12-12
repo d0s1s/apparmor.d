@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path}  = @{bin}/install-printerdriver
+@{exec_path}  = @{bin}/{.,}install-printerdriver{-wrapped,}
 @{exec_path} += /usr/share/system-config-printer/install-printerdriver.py
 profile install-printerdriver @{exec_path} flags=(complain) {
   include <abstractions/base>

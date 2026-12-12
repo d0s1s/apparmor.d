@@ -9,7 +9,7 @@ include <tunables/global>
 @{domain} = org.gnome.Music
 @{path} = org/gnome/Music
 
-@{exec_path} = @{bin}/gnome-music
+@{exec_path} = @{bin}/{.,}gnome-music{-wrapped,}
 profile gnome-music @{exec_path} flags=(attach_disconnected) {
   include <abstractions/base>
   include <abstractions/audio-client>

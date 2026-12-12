@@ -9,7 +9,7 @@ include <tunables/global>
 @{domain} = org.gnome.Epiphany
 @{path} = /org/gnome/Epiphany
 
-@{exec_path} = @{bin}/epiphany
+@{exec_path} = @{bin}/{.,}epiphany{-wrapped,}
 profile epiphany @{exec_path} flags=(attach_disconnected) {
   include <abstractions/base>
   include <abstractions/audio-server>

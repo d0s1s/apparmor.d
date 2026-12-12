@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/kanyremote
+@{exec_path} = @{bin}/{.,}kanyremote{-wrapped,}
 profile kanyremote @{exec_path} {
   include <abstractions/base>
   include <abstractions/consoles>

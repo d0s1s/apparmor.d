@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/mtr-packet
+@{exec_path} = @{bin}/{.,}mtr-packet{-wrapped,}
 profile mtr-packet @{exec_path} {
   include <abstractions/base>
 

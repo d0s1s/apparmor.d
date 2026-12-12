@@ -6,7 +6,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/gitg
+@{exec_path} = @{bin}/{.,}gitg{-wrapped,}
 profile gitg @{exec_path} {
   include <abstractions/base>
   include <abstractions/dconf-write>

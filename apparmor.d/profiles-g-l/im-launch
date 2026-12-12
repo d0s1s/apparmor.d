@@ -6,7 +6,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/im-launch
+@{exec_path} = @{bin}/{.,}im-launch{-wrapped,}
 profile im-launch @{exec_path} {
   include <abstractions/base>
 

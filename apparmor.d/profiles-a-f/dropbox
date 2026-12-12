@@ -12,7 +12,7 @@ include <tunables/global>
 @{share_dirs}=@{HOME}/Dropbox*/
 @{demon_dirs}=@{HOME}/.dropbox-dist/
 
-@{exec_path} = @{bin}/dropbox
+@{exec_path} = @{bin}/{.,}dropbox{-wrapped,}
 profile dropbox @{exec_path} {
   include <abstractions/base>
   include <abstractions/desktop>

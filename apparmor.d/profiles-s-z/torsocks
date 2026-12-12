@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/torsocks
+@{exec_path} = @{bin}/{.,}torsocks{-wrapped,}
 profile torsocks @{exec_path} {
   include <abstractions/base>
   # include <abstractions/app-launcher-root>

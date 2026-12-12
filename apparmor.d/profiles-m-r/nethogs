@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/nethogs
+@{exec_path} = @{bin}/{.,}nethogs{-wrapped,}
 profile nethogs @{exec_path} {
   include <abstractions/base>
   include <abstractions/nameservice-strict>

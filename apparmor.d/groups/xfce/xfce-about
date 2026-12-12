@@ -6,7 +6,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/xfce4-about
+@{exec_path} = @{bin}/{.,}xfce4-about{-wrapped,}
 profile xfce-about @{exec_path} {
   include <abstractions/base>
   include <abstractions/graphics>

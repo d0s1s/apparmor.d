@@ -9,7 +9,7 @@ include <tunables/global>
 @{domain} = org.gnome.Loupe
 @{path}=/org/gnome/Loupe
 
-@{exec_path} = @{bin}/loupe
+@{exec_path} = @{bin}/{.,}loupe{-wrapped,}
 profile loupe @{exec_path} flags=(attach_disconnected) {
   include <abstractions/base>
   include <abstractions/bus/system/org.freedesktop.hostname1>

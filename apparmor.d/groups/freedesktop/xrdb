@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/xrdb
+@{exec_path} = @{bin}/{.,}xrdb{-wrapped,}
 profile xrdb @{exec_path} flags=(attach_disconnected) {
   include <abstractions/base>
   include <abstractions/X-strict>

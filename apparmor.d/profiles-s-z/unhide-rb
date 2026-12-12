@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/unhide_rb
+@{exec_path} = @{bin}/{.,}unhide_rb{-wrapped,}
 profile unhide-rb @{exec_path} {
   include <abstractions/base>
 

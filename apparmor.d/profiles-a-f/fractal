@@ -9,7 +9,7 @@ include <tunables/global>
 @{domain} = org.gnome.Fractal
 @{path} = /org/gnome/Fractal
 
-@{exec_path} = @{bin}/fractal
+@{exec_path} = @{bin}/{.,}fractal{-wrapped,}
 profile fractal @{exec_path} flags=(attach_disconnected) {
   include <abstractions/base>
   include <abstractions/audio-client>

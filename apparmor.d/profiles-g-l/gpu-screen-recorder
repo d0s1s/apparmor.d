@@ -6,7 +6,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/gpu-screen-recorder
+@{exec_path} = @{bin}/{.,}gpu-screen-recorder{-wrapped,}
 profile gpu-screen-recorder @{exec_path} {
   include <abstractions/base>
   include <abstractions/graphics>

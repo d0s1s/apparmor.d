@@ -18,7 +18,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/nvidia-modprobe
+@{exec_path} = @{bin}/{.,}nvidia-modprobe{-wrapped,}
 profile child-modprobe-nvidia flags=(attach_disconnected) {
   include <abstractions/base>
   include <abstractions/nvidia-drivers>

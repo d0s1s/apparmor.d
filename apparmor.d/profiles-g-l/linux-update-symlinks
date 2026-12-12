@@ -6,7 +6,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/linux-update-symlinks
+@{exec_path} = @{bin}/{.,}linux-update-symlinks{-wrapped,}
 profile linux-update-symlinks @{exec_path} {
   include <abstractions/base>
   include <abstractions/consoles>

@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/debsums
+@{exec_path} = @{bin}/{.,}debsums{-wrapped,}
 profile debsums @{exec_path} {
   include <abstractions/base>
   include <abstractions/perl>

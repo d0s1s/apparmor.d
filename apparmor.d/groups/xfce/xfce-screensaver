@@ -6,7 +6,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/xfce4-screensaver
+@{exec_path} = @{bin}/{.,}xfce4-screensaver{-wrapped,}
 profile xfce-screensaver @{exec_path} flags=(attach_disconnected) {
   include <abstractions/base>
   include <abstractions/bus-session>

@@ -6,7 +6,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/ucfq
+@{exec_path} = @{bin}/{.,}ucfq{-wrapped,}
 profile ucfq @{exec_path} {
   include <abstractions/base>
   include <abstractions/perl>

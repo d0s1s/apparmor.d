@@ -6,7 +6,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/akonadi_mailmerge_agent
+@{exec_path} = @{bin}/{.,}akonadi_mailmerge_agent{-wrapped,}
 profile akonadi_mailmerge_agent @{exec_path} {
   include <abstractions/base>
   include <abstractions/graphics>

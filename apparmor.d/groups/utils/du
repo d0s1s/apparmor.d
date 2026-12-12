@@ -6,7 +6,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/du
+@{exec_path} = @{bin}/{.,}du{-wrapped,}
 profile du @{exec_path} {
   include <abstractions/base>
   include <abstractions/consoles>

@@ -15,7 +15,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/umount
+@{exec_path} = @{bin}/{.,}umount{-wrapped,}
 profile sd-umount flags=(complain) {
   include <abstractions/base>
 

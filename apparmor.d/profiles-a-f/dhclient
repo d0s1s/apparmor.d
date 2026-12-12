@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/dhclient
+@{exec_path} = @{bin}/{.,}dhclient{-wrapped,}
 profile dhclient @{exec_path} {
   include <abstractions/base>
   include <abstractions/nameservice-strict>

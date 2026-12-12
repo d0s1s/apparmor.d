@@ -7,7 +7,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/xinit
+@{exec_path} = @{bin}/{.,}xinit{-wrapped,}
 profile xinit @{exec_path} {
   include <abstractions/base>
   include <abstractions/bus-session>

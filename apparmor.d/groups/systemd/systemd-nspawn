@@ -8,7 +8,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/systemd-nspawn
+@{exec_path} = @{bin}/{.,}systemd-nspawn{-wrapped,}
 profile systemd-nspawn @{exec_path} flags=(attach_disconnected,mediate_deleted,complain) {
   include <abstractions/base>
 

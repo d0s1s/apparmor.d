@@ -6,7 +6,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-@{exec_path} = @{bin}/xfpm-power-backlight-helper
+@{exec_path} = @{bin}/{.,}xfpm-power-backlight-helper{-wrapped,}
 profile xfpm-power-backlight-helper @{exec_path} {
   include <abstractions/base>
   include <abstractions/backlight>
