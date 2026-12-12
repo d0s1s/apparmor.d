@@ -35,7 +35,7 @@ pkgs.buildGoModule {
 
     rm -f $out/etc/apparmor.d/hostname
     for p in ${toString incompatibleProfiles}; do
-      rm -f "$out/etc/apparmor.d/$p"
+      rm -f "$out/etc/apparmor.d/$p"; grep -rlE "^profile $p\b" "$out/etc/apparmor.d/" | xargs -r rm -f
     done
 
     for f in $out/etc/apparmor.d/*; do
