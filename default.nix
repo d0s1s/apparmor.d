@@ -45,7 +45,7 @@ pkgs.buildGoModule {
         rm -f "$f"
       fi
     done
-    find $out/etc/apparmor.d -maxdepth 1 -type f -exec sed -i -E "/^profile /s|/\{,usr/\}\{s,\}bin/|/{,usr/,nix/store/*/,run/current-system/sw/}{s,}bin/|g; /^profile /s|/\{,usr/\}bin/|/{,usr/,nix/store/*/,run/current-system/sw/}bin/|g; /^profile /s|/\{,usr/\}sbin/|/{,usr/,nix/store/*/,run/current-system/sw/}sbin/|g; /^profile /s|/\{,usr/\}libexec/|/{,usr/,nix/store/*/}libexec/|g" {} +
+    find $out/etc/apparmor.d -maxdepth 1 -type f -exec sed -i -E "/^profile /s|/\{,usr/\}|/{,usr/,nix/store/*/,run/current-system/sw/}|g; /^profile /s| /usr/| /{usr,nix/store/*,run/current-system/sw}/|g" {} +
     $out/bin/aa-mode --no-reload -c $out/etc/apparmor.d
   '';
 }
