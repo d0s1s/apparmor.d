@@ -19,5 +19,14 @@ pkgs.buildGoModule {
     cp -r .build/apparmor.d/tunables $out/etc/apparmor.d/
     find .build/apparmor.d -maxdepth 2 -type f -exec cp {} $out/etc/apparmor.d/ \;
     rm -f $out/etc/apparmor.d/hostname
+
+    for f in $out/etc/apparmor.d/*; do
+      if [ -f "$f" ]; then
+        if ! apparmor_parser -Q -I $out/etc/apparmor.d "$f" >/dev/null 2>&1; then
+          echo "Removing incompatible profile: $(basename "$f")"
+          rm -f "$f"
+        fi
+      fi
+    done
   '';
 }
