@@ -56,7 +56,7 @@ profile packagekitd @{exec_path} flags=(attach_disconnected) {
 
   @{exec_path} mr,
 
-  profile gpg @{bin}/gpg{,2}         Cx -> gpg,
+  @{bin}/gpg{,2}         Cx -> gpg,
   @{bin}/gpgconf         Cx -> gpg,
   @{bin}/gpgsm           Cx -> gpg,
 
@@ -162,7 +162,7 @@ profile packagekitd @{exec_path} flags=(attach_disconnected) {
 
     capability dac_read_search,
 
-    profile gpg @{bin}/gpg{,2}  mr,
+    @{bin}/gpg{,2}  mr,
     @{bin}/gpgconf  mr,
     @{bin}/gpgsm    mr,
 

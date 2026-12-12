@@ -25,7 +25,7 @@ profile linux-boot-prober @{exec_path} flags=(attach_disconnected) {
   @{sbin}/blkid          rPx,
   @{bin}/cut             rix,
   @{bin}/{,e}grep        rix,
-  profile grub @{bin}/grub{,2}-mount  rPx,
+  @{bin}/grub{,2}-mount  rPx,
   @{sbin}/grub-probe     rPx,
   @{bin}/head            rix,
   @{bin}/logger          rix,

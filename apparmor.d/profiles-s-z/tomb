@@ -71,7 +71,7 @@ profile tomb @{exec_path} flags=(attach_disconnected) {
   @{sbin}/cryptsetup       rPx,
   @{sbin}/e2fsck           rPx,
   @{sbin}/fsck             rPx,
-  profile gpg @{bin}/gpg{,2}           rPx,
+  @{bin}/gpg{,2}           rPx,
   @{bin}/lsblk             rPx,
   @{sbin}/mkfs.*           rPUx,
   @{bin}/mount             rPx,

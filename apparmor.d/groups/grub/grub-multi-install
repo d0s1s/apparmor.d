@@ -20,14 +20,14 @@ profile grub-multi-install @{exec_path} {
   @{bin}/cut                rix,
   @{bin}/dpkg-query         rpx,
   @{bin}/expr               rix,
-  profile grub @{bin}/grub{,2}-mkrelpath rPx,
+  @{bin}/grub{,2}-mkrelpath rPx,
   @{bin}/readlink           rix,
   @{bin}/sed                rix,
   @{bin}/sort               rix,
   @{bin}/touch              rix,
   @{bin}/udevadm            rPx,
   @{bin}/uname              rix,
-  profile which @{bin}/which{,.debianutils} rix,
+  @{bin}/which{,.debianutils} rix,
 
   /usr/share/debconf/frontend rix,
 

@@ -46,7 +46,7 @@ profile gsd-xsettings @{exec_path} flags=(attach_disconnected) {
 
   @{bin}/cat                   rix,
   @{bin}/sed                   rix,
-  profile which @{bin}/which{,.debianutils}  rix,
+  @{bin}/which{,.debianutils}  rix,
 
   @{bin}/busctl         rPx,
   @{bin}/pactl          rPx,

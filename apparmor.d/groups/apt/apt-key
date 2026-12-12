@@ -38,7 +38,7 @@ profile apt-key @{exec_path} {
   @{bin}/wc         rix,
 
   @{bin}/gpgconf    rCx -> gpg,
-  profile gpg @{bin}/gpg{,2}    rCx -> gpg,
+  @{bin}/gpg{,2}    rCx -> gpg,
 
   # Do not strip env to avoid errors like the following:
   #  ERROR: ld.so: object 'libfakeroot-sysv.so' from LD_PRELOAD cannot be preloaded (cannot open
@@ -70,7 +70,7 @@ profile apt-key @{exec_path} {
     network inet stream,
     network inet6 stream,
 
-    profile gpg @{bin}/gpg{,2} mr,
+    @{bin}/gpg{,2} mr,
     @{bin}/gpgconf mr,
 
     @{bin}/dirmngr           rix,

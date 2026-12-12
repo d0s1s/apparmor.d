@@ -41,13 +41,13 @@ profile pass @{exec_path} {
   @{bin}/tr           ix,
   @{bin}/tree         ix,
   @{bin}/tty          ix,
-  profile which @{bin}/which{,.debianutils}  rix,
+  @{bin}/which{,.debianutils}  rix,
 
   @{bin}/git             Cx -> git,
-  profile gpg @{bin}/gpg{2,}         Cx -> gpg,
+  @{bin}/gpg{2,}         Cx -> gpg,
   @{bin}/pkill           Cx -> pkill,
   @{bin}/qdbus           Cx -> qdbus,
-  profile wl- @{bin}/wl-{copy,paste} Px,
+  @{bin}/wl-{copy,paste} Px,
   @{bin}/xclip           Px,
   @{editor_path}         Cx -> editor,
   @{lib}/git{,-core}/git Cx -> git,
@@ -101,7 +101,7 @@ profile pass @{exec_path} {
     include <abstractions/app/git>
 
     @{pager_path}   rPx -> child-pager,
-    profile gpg @{bin}/gpg{2,}  rPx -> pass//gpg,
+    @{bin}/gpg{2,}  rPx -> pass//gpg,
 
     owner @{user_passwordstore_dirs}/   rw,
     owner @{user_passwordstore_dirs}/** rwlk -> @{user_passwordstore_dirs}/**,
@@ -118,7 +118,7 @@ profile pass @{exec_path} {
 
     capability dac_read_search,
 
-    profile gpg @{bin}/gpg{,2}    mr,
+    @{bin}/gpg{,2}    mr,
     @{bin}/gpg-agent rPx,
 
     owner @{user_gpg_dirs}/ rw,

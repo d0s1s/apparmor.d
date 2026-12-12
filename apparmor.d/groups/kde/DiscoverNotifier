@@ -41,7 +41,7 @@ profile DiscoverNotifier @{exec_path} flags=(attach_disconnected,mediate_deleted
   @{bin}/apt-config          Px,
   @{bin}/plasma-discover     Px,
 
-  profile gpg @{bin}/gpg{,2}             Cx -> gpg,
+  @{bin}/gpg{,2}             Cx -> gpg,
   @{bin}/gpgconf             Cx -> gpg,
   @{bin}/gpgsm               Cx -> gpg,
 
@@ -82,7 +82,7 @@ profile DiscoverNotifier @{exec_path} flags=(attach_disconnected,mediate_deleted
   profile gpg {
     include <abstractions/base>
 
-    profile gpg @{bin}/gpg{,2}  mr,
+    @{bin}/gpg{,2}  mr,
     @{bin}/gpgconf  mr,
     @{bin}/gpgsm    mr,
 

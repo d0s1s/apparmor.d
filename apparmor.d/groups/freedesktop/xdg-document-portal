@@ -42,7 +42,7 @@ profile xdg-document-portal @{exec_path} flags=(attach_disconnected) {
   @{exec_path} mr,
 
   @{bin}/flatpak         rPx,
-  profile fusermount @{bin}/fusermount{,3}  rCx -> fusermount,
+  @{bin}/fusermount{,3}  rCx -> fusermount,
   @{bin}/snap            rPx,
 
               / r,

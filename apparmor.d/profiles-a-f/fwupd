@@ -64,7 +64,7 @@ profile fwupd @{exec_path} flags=(attach_disconnected) {
 
   @{lib}/fwupd/fwupd-detect-cet rix,
 
-  profile gpg @{bin}/gpg{,2}     rCx -> gpg,
+  @{bin}/gpg{,2}     rCx -> gpg,
   @{bin}/gpgconf     rCx -> gpg,
   @{bin}/gpgsm       rCx -> gpg,
 
@@ -171,7 +171,7 @@ profile fwupd @{exec_path} flags=(attach_disconnected) {
 
     capability dac_read_search,
 
-    profile gpg @{bin}/gpg{,2}    mr,
+    @{bin}/gpg{,2}    mr,
     @{bin}/gpgconf    mr,
     @{bin}/gpgsm      mr,
   @{lib}/fwupd/efi/fwupdx@{int}.efi{,.signed} r,

@@ -27,7 +27,7 @@ profile yay @{exec_path} {
 
   @{editor_path}      Cx -> editor,
   @{bin}/git          Cx -> git,
-  profile gpg @{bin}/gpg{,2}      Cx -> gpg,
+  @{bin}/gpg{,2}      Cx -> gpg,
   @{bin}/makepkg      Px,
   @{bin}/pacman       Px,
   @{bin}/pacman-conf  Px,
@@ -60,7 +60,7 @@ profile yay @{exec_path} {
     @{lib}/git{,-core}/git*  mrix,
 
     @{pager_path}   rPx -> child-pager,
-    profile gpg @{bin}/gpg{2,}  rPx -> yay//gpg,
+    @{bin}/gpg{2,}  rPx -> yay//gpg,
 
     /usr/share/git{,-core}/{,**} r,
 
@@ -91,7 +91,7 @@ profile yay @{exec_path} {
     include <abstractions/base>
     include <abstractions/consoles>
 
-    profile gpg @{bin}/gpg{,2}     mr,
+    @{bin}/gpg{,2}     mr,
     @{bin}/gpg-agent  rPx,
     @{bin}/dirmngr    rPx,
 

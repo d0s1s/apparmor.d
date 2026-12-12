@@ -30,7 +30,7 @@ profile etckeeper @{exec_path} {
   @{bin}/find           rix,
   @{bin}/getent         rix,
   @{bin}/git*           rix,
-  profile gpg @{bin}/gpg{,2}        rCx -> gpg,
+  @{bin}/gpg{,2}        rCx -> gpg,
   @{bin}/hostname       rix,
   @{bin}/man            rPx,
   @{bin}/mkdir          rix,
@@ -70,7 +70,7 @@ profile etckeeper @{exec_path} {
     include <abstractions/base>
     include <abstractions/consoles>
 
-    profile gpg @{bin}/gpg{,2}     mr,
+    @{bin}/gpg{,2}     mr,
     @{bin}/gpg-agent  rPx,
 
     owner @{user_gpg_dirs}/ rw,

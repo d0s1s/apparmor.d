@@ -25,7 +25,7 @@ profile kwalletd @{exec_path} flags=(attach_disconnected,mediate_deleted) {
   @{exec_path} mr,
 
   @{bin}/gpgconf rCx -> gpg,
-  profile gpg @{bin}/gpg{,2} rCx -> gpg,
+  @{bin}/gpg{,2} rCx -> gpg,
   @{bin}/gpgsm   rCx -> gpg,
 
   owner @{user_config_dirs}/kwalletrc@{atomic} rwlk,
@@ -44,7 +44,7 @@ profile kwalletd @{exec_path} flags=(attach_disconnected,mediate_deleted) {
     include <abstractions/base>
 
     @{bin}/gpgconf mr,
-    profile gpg @{bin}/gpg{,2} mr,
+    @{bin}/gpg{,2} mr,
     @{bin}/gpgsm mr,
 
     owner @{user_gpg_dirs}/ rw,

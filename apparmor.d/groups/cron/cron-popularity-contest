@@ -32,7 +32,7 @@ profile cron-popularity-contest @{exec_path} {
   @{sbin}/getcap             rix,
 
   /usr/share/popularity-contest/popcon-upload rCx -> popcon-upload,
-  profile gpg @{bin}/gpg{,2}             rCx -> gpg,
+  @{bin}/gpg{,2}             rCx -> gpg,
   @{sbin}/runuser            rCx -> runuser,
   @{bin}/savelog             rCx -> savelog,
 
@@ -74,7 +74,7 @@ profile cron-popularity-contest @{exec_path} {
     @{bin}/mv         rix,
     @{bin}/rm         rix,
     @{bin}/touch      rix,
-    profile which @{bin}/which{,.debianutils}  rix,
+    @{bin}/which{,.debianutils}  rix,
     @{sh_path}        rix,
 
     @{log}/ r,
@@ -111,7 +111,7 @@ profile cron-popularity-contest @{exec_path} {
     include <abstractions/base>
     include <abstractions/nameservice-strict>
 
-    profile gpg @{bin}/gpg{,2} mr,
+    @{bin}/gpg{,2} mr,
 
     /usr/share/popularity-contest/debian-popcon.gpg r,
 

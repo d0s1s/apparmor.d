@@ -30,7 +30,7 @@ profile repo @{exec_path} {
   @{bin}/uname             rix,
   @{lib}/git{,-core}/git*  rix,
 
-  profile gpg @{bin}/gpg{,2}           rPx,
+  @{bin}/gpg{,2}           rPx,
   @{bin}/ssh               rPx,
 
   /usr/share/git-core/{,**} r,

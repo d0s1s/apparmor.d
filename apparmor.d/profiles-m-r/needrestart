@@ -28,7 +28,7 @@ profile needrestart @{exec_path} flags=(attach_disconnected) {
   @{bin}/systemctl                         rCx -> systemctl,
   @{bin}/systemd-detect-virt               rPx,
   @{bin}/udevadm                           rCx -> udevadm,
-  profile which @{bin}/which{,.debianutils}              rix,
+  @{bin}/which{,.debianutils}              rix,
   @{bin}/who                               rPx,
   @{lib}/needrestart/*                     rPx,
   @{python_path}                           rix,

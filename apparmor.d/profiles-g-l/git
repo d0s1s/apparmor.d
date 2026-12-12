@@ -39,7 +39,7 @@ profile git @{exec_path} flags=(attach_disconnected) {
 
   # TODO: revisit the stacking. Profile with nnp flag that use git should
   # not use this git profile but a more specific one.
-  profile gpg @{bin}/gpg{,2}         Cx -> &git//gpg,
+  @{bin}/gpg{,2}         Cx -> &git//gpg,
   @{bin}/ssh            rCx -> &git//ssh,
   @{bin}/ssh.hmac         r,
 
@@ -92,7 +92,7 @@ profile git @{exec_path} flags=(attach_disconnected) {
     include <abstractions/consoles>
     include <abstractions/network/netlink>
 
-    profile gpg @{bin}/gpg{,2}     mr,
+    @{bin}/gpg{,2}     mr,
     @{bin}/gpg-agent  rPx,
 
     owner @{user_gpg_dirs}/ rw,

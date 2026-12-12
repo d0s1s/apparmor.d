@@ -32,7 +32,7 @@ profile calibre-uninstall @{exec_path} {
 
   @{python_path}                   rix,
   @{bin}/id                        rPx,
-  profile gtk @{bin}/gtk{,4}-update-icon-cache Px,
+  @{bin}/gtk{,4}-update-icon-cache Px,
   @{bin}/update-desktop-database   Px,
   @{bin}/update-mime-database      Px,
   @{bin}/xdg-desktop-menu          rix,

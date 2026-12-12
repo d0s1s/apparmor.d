@@ -27,7 +27,7 @@ profile fuse-overlayfs @{exec_path} flags=(attach_disconnected) {
 
   @{bin}/mount          rix,
   @{bin}/umount         rix,
-  profile fusermount @{bin}/fusermount{,3}  Px,
+  @{bin}/fusermount{,3}  Px,
 
   owner @{HOME}/{,**} r,
   owner @{HOME}/**/ rw,

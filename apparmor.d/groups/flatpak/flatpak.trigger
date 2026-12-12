@@ -16,7 +16,7 @@ profile flatpak.trigger flags=(attach_disconnected) {
   @{bin}/install ix,
   @{bin}/sed     ix,
 
-  profile gtk @{bin}/gtk{,4}-update-icon-cache  Px -> flatpak.trigger//&gtk-update-icon-cache,
+  @{bin}/gtk{,4}-update-icon-cache  Px -> flatpak.trigger//&gtk-update-icon-cache,
   @{bin}/update-desktop-database    ix,
   @{bin}/update-mime-database       Px -> flatpak.trigger//&update-mime-database,
 

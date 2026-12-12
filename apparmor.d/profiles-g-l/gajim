@@ -40,7 +40,7 @@ profile gajim @{exec_path} {
   @{bin}/pacat      rix,
 
   # Needed for GPG/PGP support
-  profile gpg @{bin}/gpg{,2}    rCx -> gpg,
+  @{bin}/gpg{,2}    rCx -> gpg,
   @{bin}/gpgconf    rCx -> gpg,
   @{bin}/gpgsm      rCx -> gpg,
 
@@ -109,7 +109,7 @@ profile gajim @{exec_path} {
   profile gpg {
     include <abstractions/base>
 
-    profile gpg @{bin}/gpg{,2} mr,
+    @{bin}/gpg{,2} mr,
     @{bin}/gpgconf mr,
     @{bin}/gpgsm   mr,
 

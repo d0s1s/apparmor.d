@@ -29,7 +29,7 @@ profile dino @{exec_path} flags=(attach_disconnected) {
   @{exec_path} mr,
 
   # Not in a subprofile because of no new privs
-  profile gpg @{bin}/gpg{,2}         rix,
+  @{bin}/gpg{,2}         rix,
   @{bin}/gpgconf         rix,
   @{bin}/gpgsm           rix,
   @{lib}/{,gnupg/}keyboxd  rix,

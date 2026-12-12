@@ -21,7 +21,7 @@ profile gvfsd-fuse @{exec_path} flags=(attach_disconnected) {
 
   @{exec_path} mr,
 
-  profile fusermount @{bin}/fusermount{,3} rCx -> fusermount,
+  @{bin}/fusermount{,3} rCx -> fusermount,
 
   owner @{run}/user/@{uid}/gvfsd-fuse/ rw,
 

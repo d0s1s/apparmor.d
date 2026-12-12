@@ -24,7 +24,7 @@ profile archlinux-keyring-wkd-sync @{exec_path} flags=(attach_disconnected) {
   @{bin}/{m,g,}awk    rix,
   @{bin}/dirmngr      rix,
   @{bin}/gpg-agent    rix,
-  profile gpg @{bin}/gpg{,2}      rix,
+  @{bin}/gpg{,2}      rix,
   @{bin}/pacman-conf  rix,
 
   /etc/pacman.conf r,

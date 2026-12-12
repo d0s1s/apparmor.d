@@ -43,7 +43,7 @@ profile kioworker @{exec_path} flags=(attach_disconnected,mediate_deleted) {
   @{bin}/kcmshell6 rPUx,
   @{bin}/alts ix,
   @{bin}/ddjvu     rCx -> ddjvu,
-  profile gs @{bin}/gs{,.bin} rCx -> gs,
+  @{bin}/gs{,.bin} rCx -> gs,
 
   #aa:exec kio_http_cache_cleaner
 
@@ -148,7 +148,7 @@ profile kioworker @{exec_path} flags=(attach_disconnected,mediate_deleted) {
     include <abstractions/base>
     include <abstractions/fonts-strict>
 
-    profile gs @{bin}/gs{,.bin} mr,
+    @{bin}/gs{,.bin} mr,
     @{lib}/ghostscript/**  mr,
 
     /usr/share/color/icc/ghostscript/{,*} r,

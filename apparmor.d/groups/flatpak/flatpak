@@ -170,7 +170,7 @@ profile flatpak @{exec_path} flags=(attach_disconnected,mediate_deleted) {
 
   }
 
-  profile fusermount @{bin}/fusermount{,3}         Cx -> fusermount,
+  @{bin}/fusermount{,3}         Cx -> fusermount,
   @{bin}/gpg                    Cx -> gpg,
   @{bin}/gpgconf                Cx -> gpg,
   @{bin}/gpgsm                  Cx -> gpg,
@@ -321,7 +321,7 @@ profile flatpak @{exec_path} flags=(attach_disconnected,mediate_deleted) {
 
     capability dac_read_search,
 
-    profile gpg @{bin}/gpg{,2}  mr,
+    @{bin}/gpg{,2}  mr,
     @{bin}/gpgconf  mr,
     @{bin}/gpgsm    mr,
 

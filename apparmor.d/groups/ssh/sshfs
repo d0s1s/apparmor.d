@@ -23,7 +23,7 @@ profile sshfs @{exec_path} flags=(complain) {
   @{exec_path} mr,
 
   @{bin}/ssh            rPx,
-  profile fusermount @{bin}/fusermount{,3} rCx -> fusermount,
+  @{bin}/fusermount{,3} rCx -> fusermount,
 
   @{PROC}/sys/fs/pipe-max-size r,
 

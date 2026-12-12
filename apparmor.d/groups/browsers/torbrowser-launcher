@@ -29,7 +29,7 @@ profile torbrowser-launcher @{exec_path} flags=(attach_disconnected) {
 
   @{sh_path}      rix,
   @{bin}/file      ix,
-  profile gpg @{bin}/gpg{,2}   Cx -> gpg,
+  @{bin}/gpg{,2}   Cx -> gpg,
   @{bin}/gpgconf   Cx -> gpg,
   @{bin}/gpgsm     Cx -> gpg,
   @{bin}/{,e}grep  ix,
@@ -59,7 +59,7 @@ profile torbrowser-launcher @{exec_path} flags=(attach_disconnected) {
   profile gpg {
     include <abstractions/base>
 
-    profile gpg @{bin}/gpg{,2}  mr,
+    @{bin}/gpg{,2}  mr,
     @{bin}/gpgconf  mr,
     @{bin}/gpgsm    mr,
 

@@ -51,7 +51,7 @@ profile reportbug @{exec_path} {
   @{lib}/firefox/firefox rPUx,  # App allowed to open
   /usr/share/bug/*       rPUx,
 
-  profile gpg @{bin}/gpg{,2}          rCx -> gpg,
+  @{bin}/gpg{,2}          rCx -> gpg,
   @{bin}/run-parts        rCx -> run-parts,
   @{open_path}            rPx -> child-open,
 
@@ -92,7 +92,7 @@ profile reportbug @{exec_path} {
   profile gpg {
     include <abstractions/base>
 
-    profile gpg @{bin}/gpg{,2} mr,
+    @{bin}/gpg{,2} mr,
 
     owner @{user_gpg_dirs}/ rw,
     owner @{user_gpg_dirs}/** rwlk -> @{user_gpg_dirs}/**,

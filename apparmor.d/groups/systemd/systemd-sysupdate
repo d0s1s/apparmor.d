@@ -38,7 +38,7 @@ profile systemd-sysupdate @{exec_path} flags=(attach_disconnected) {
 
   @{exec_path} mr,
 
-  profile gpg @{bin}/gpg{,2}              ix,
+  @{bin}/gpg{,2}              ix,
   @{lib}/systemd/systemd-pull ix,
 
   @{etc_rw}/sysupdate.d/{,**} r,

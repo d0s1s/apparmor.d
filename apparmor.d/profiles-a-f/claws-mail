@@ -20,9 +20,9 @@ profile claws-mail @{exec_path} flags=(complain) {
   @{exec_path} mr,
 
   @{sh_path}        rix,
-  profile which @{bin}/which{,.debianutils}  rix,
+  @{bin}/which{,.debianutils}  rix,
 
-  profile gpg @{bin}/gpg{,2}    rCx -> gpg,
+  @{bin}/gpg{,2}    rCx -> gpg,
   @{bin}/gpgsm      rCx -> gpg,
   @{bin}/gpgconf    rCx -> gpg,
 
@@ -53,7 +53,7 @@ profile claws-mail @{exec_path} flags=(complain) {
   profile gpg {
     include <abstractions/base>
 
-    profile gpg @{bin}/gpg{,2} mr,
+    @{bin}/gpg{,2} mr,
     @{bin}/gpgsm mr,
     @{bin}/gpgconf mr,
 

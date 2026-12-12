@@ -40,7 +40,7 @@ profile borg @{exec_path} flags=(attach_disconnected) {
   @{bin}/gzip                   rix,
 
   @{bin}/ccache                 rCx -> ccache,
-  profile fusermount @{bin}/fusermount{,3}         rCx -> fusermount,
+  @{bin}/fusermount{,3}         rCx -> fusermount,
   @{bin}/pass                   rPx,
   @{bin}/ssh                    rPx,
 

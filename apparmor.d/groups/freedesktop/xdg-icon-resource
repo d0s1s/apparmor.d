@@ -19,7 +19,7 @@ profile xdg-icon-resource @{exec_path} flags=(attach_disconnected) {
   @{sh_path} r,
 
   @{bin}/dbus-send                 Cx -> bus,
-  profile gtk @{bin}/gtk{,4}-update-icon-cache Px,
+  @{bin}/gtk{,4}-update-icon-cache Px,
   @{bin}/xprop                     Px,
 
   /usr/local/share/icons/** w,
