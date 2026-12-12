@@ -25,7 +25,7 @@ pkgs.buildGoModule {
     DISTRIBUTION=arch $out/bin/prebuild --abi 5 --buildir .build
     cp -r .build/apparmor.d/abstractions $out/etc/apparmor.d/
     cp -r .build/apparmor.d/tunables $out/etc/apparmor.d/
-    find .build/apparmor.d -maxdepth 2 -type f -exec cp {} $out/etc/apparmor.d/ \;
+    find .build/apparmor.d -type f -not -path "*/abstractions/*" -not -path "*/tunables/*" -exec cp {} $out/etc/apparmor.d/ \;
 
     # Eliminamos perfiles incompatibles con NixOS o conflictos de parser
     rm -f $out/etc/apparmor.d/hostname
