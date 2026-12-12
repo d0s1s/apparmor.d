@@ -44,6 +44,6 @@ pkgs.buildGoModule {
         rm -f "$f"
       fi
     done
-    $out/bin/aa-mode -d $out/etc/apparmor.d complain
+    $out/bin/aa-mode --no-reload -c $out/etc/apparmor.d
   '';
 }
