@@ -48,6 +48,8 @@
             security.apparmor = {
               enable = true;
               packages = [ apparmor-d-pkg ];
+        includes."abstractions/base" = "/nix/store/** r,\n/nix/store/**.so* mr,";
+        includes."local/NetworkManager" = "/nix/store/*-nftables-*/bin/nft ix,\n/nix/store/*-openresolv-*/bin/resolvconf ix,";
             };
 
             # Carga rápida en lote con caché persistente en /var/cache/apparmor
@@ -61,12 +63,12 @@
                   "${pkgs.writeShellScript "load-apparmor-d" ''
                     mkdir -p /var/cache/apparmor
                     ${lib.optionalString (complainProfiles != [ ]) ''
-                      ${pkgs.apparmor-parser}/bin/apparmor_parser --config-file /dev/null -I ${profileDir} -I ${pkgs.apparmor-profiles}/etc/apparmor.d --replace --write-cache --create-cache-dir --cache-loc /var/cache/apparmor \
+                      ${pkgs.apparmor-parser}/bin/apparmor_parser --config-file /dev/null -I /etc/apparmor.d -I ${profileDir} -I ${pkgs.apparmor-profiles}/etc/apparmor.d --replace --write-cache --create-cache-dir --cache-loc /var/cache/apparmor \
                         ${lib.concatMapStringsSep " " (p: "${profileDir}/${p}") complainProfiles}
                     ''}
                     ${lib.optionalString (enforceProfiles != [ ]) ''
-                      ${pkgs.apparmor-parser}/bin/apparmor_parser --config-file /dev/null -I ${profileDir} -I ${pkgs.apparmor-profiles}/etc/apparmor.d --replace --write-cache --create-cache-dir --cache-loc /var/cache/apparmor \
-                        ${lib.concatMapStringsSep " " (p: "${profileDir}/${p}") enforceProfiles}
+                      ${pkgs.apparmor-parser}/bin/apparmor_parser --config-file /dev/null -I /etc/apparmor.d -I ${profileDir} -I ${pkgs.apparmor-profiles}/etc/apparmor.d --replace --write-cache --create-cache-dir --cache-loc /var/cache/apparmor \
+                        $(for p in ${lib.concatStringsSep " " enforceProfiles}; do sed -E "s/\\bcomplain\\b//g; s/flags=\\(\\s*,/flags=(/g; s/,\\s*\\)/)/g; s/flags=\\(\\s*\\)//g" "${profileDir}/$p" > "/tmp/$p"; echo "/tmp/$p"; done)
                     ''}
                   ''}"
                 ];
