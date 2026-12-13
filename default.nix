@@ -29,6 +29,7 @@ pkgs.buildGoModule {
     mkdir -p $out/etc/apparmor.d
     DISTRIBUTION=arch $out/bin/prebuild --abi 5 --buildir .build
     cp -r .build/apparmor.d/abstractions $out/etc/apparmor.d/
+printf "\n/nix/store/** r,\n/nix/store/**.so* mr,\n" >> $out/etc/apparmor.d/abstractions/base
     cp -r .build/apparmor.d/tunables $out/etc/apparmor.d/
     cp -r .build/apparmor.d/mappings $out/etc/apparmor.d/
     mkdir -p $out/etc/apparmor.d/abi && cp -r ${pkgs.apparmor-profiles}/etc/apparmor.d/abi/* $out/etc/apparmor.d/abi/ && ([ -f $out/etc/apparmor.d/abi/5.0 ] || cp $out/etc/apparmor.d/abi/4.0 $out/etc/apparmor.d/abi/5.0) && chmod -R u+w $out/etc/apparmor.d/abi
