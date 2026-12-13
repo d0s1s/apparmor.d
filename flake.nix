@@ -49,7 +49,7 @@
               enable = true;
               packages = [ apparmor-d-pkg ];
         includes."abstractions/base" = "/nix/store/** r,\n/nix/store/**.so* mr,";
-        includes."local/NetworkManager" = "/nix/store/*-nftables-*/bin/nft ix,\n/nix/store/*-openresolv-*/bin/resolvconf ix,";
+        includes."local/NetworkManager" = "/nix/store/*-nftables-*/bin/nft ix,\n/nix/store/*-openresolv-*/bin/resolvconf ix,\n/dev/tty rw,\n/att/NetworkManager/run/nscd/socket rw,";
             };
 
             # Carga rápida en lote con caché persistente en /var/cache/apparmor

@@ -11,7 +11,7 @@ let
     "cron" "dbus-session" "dbus-system" "editor" "gio-launch-desktop"
     "gnome-calculator-search-provider" "kstart" "makepkg" "mullvad-gui"
     "open" "pacman" "pkexec" "shell" "systemd-cat" "systemd-homed"
-    "systemd-run" "umu-bwrap" "xdg-email" "xdg-open"
+    "systemd-run" "systemd-user" "umu-bwrap" "xdg-email" "xdg-open"
   ];
 in
 pkgs.buildGoModule {
