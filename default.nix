@@ -46,7 +46,7 @@ printf "\n/nix/store/** r,\n/nix/store/**.so* mr,\n" >> $out/etc/apparmor.d/abst
         rm -f "$f"
       fi
     done
-    find $out/etc/apparmor.d -maxdepth 1 -type f -exec sed -i -E "/^profile /s|/\{,usr/\}|/{,usr/,nix/store/*/,run/current-system/sw/}|g; /^profile /s| /usr/| /{usr,nix/store/*,run/current-system/sw}/|g" {} +
+  find $out/etc/apparmor.d -maxdepth 1 -type f -exec sed -i -E "/^profile /s|/\{,usr/\}|/{,usr/,nix/store/*/,run/current-system/sw/}|g; /^profile /s| /usr/| /{usr,nix/store/*,run/current-system/sw}/|g; /^profile .*\{/a \  /nix/store/** r,\n  /nix/store/**.so* mr,\n  /att/*/run/nscd/socket rw,\n  /run/nscd/socket rw," {} +
     $out/bin/aa-mode --no-reload -c $out/etc/apparmor.d
   '';
 }
