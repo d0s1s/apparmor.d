@@ -53,6 +53,35 @@ func TestRules_Factorize(t *testing.T) {
 			},
 		},
 		{
+			name: "packet",
+			rules: func(t *testing.T) Rules {
+				return Rules{
+					newTestNetwork(t, "packet", "dgram", "", "", "create"),
+					newTestNetwork(t, "packet", "dgram", "", "", "bind"),
+					newTestNetwork(t, "packet", "raw", "", "", "setopt"),
+					newTestNetwork(t, "packet", "raw", "", "", "send"),
+				}
+			},
+			want: func(t *testing.T) Rules {
+				return Rules{
+					newTestNetworkInclude(t, "packet"),
+				}
+			},
+		},
+		{
+			name: "packet-kept",
+			rules: func(t *testing.T) Rules {
+				return Rules{
+					newTestNetwork(t, "packet", "seqpacket", "", "", "create"),
+				}
+			},
+			want: func(t *testing.T) Rules {
+				return Rules{
+					newTestNetwork(t, "packet", "seqpacket", "", "", "create"),
+				}
+			},
+		},
+		{
 			name: "netlink-kept",
 			rules: func(t *testing.T) Rules {
 				return Rules{
@@ -152,6 +181,31 @@ func TestRules_Factorize(t *testing.T) {
 			},
 		},
 		{
+			name: "lo-before-port",
+			rules: func(t *testing.T) Rules {
+				lo := func(n *Network) *Network {
+					n.LocalAddress.IP = "127.0.0.1"
+					return n
+				}
+				return Rules{
+					newTestNetwork(t, "inet", "dgram", "", "", "create", "setopt", "connect"),
+					lo(newTestNetwork(t, "inet", "dgram", "56302", "53", "send", "receive")),
+					newTestNetwork(t, "inet", "stream", "", "", "create", "connect"),
+					newTestNetwork(t, "inet", "stream", "42158", "443", "getopt", "getattr", "send", "receive"),
+					newTestNetwork(t, "inet", "stream", "", "", "create", "setopt", "bind"),
+					lo(newTestNetwork(t, "inet", "stream", "1143", "", "listen", "getattr", "accept")),
+					lo(newTestNetwork(t, "inet", "stream", "1025", "", "listen", "getattr", "accept")),
+				}
+			},
+			want: func(t *testing.T) Rules {
+				return Rules{
+					newTestNetworkInclude(t, "lo/tcp"),
+					newTestNetworkInclude(t, "lo/udp"),
+					newTestNetworkInclude(t, "out/https"),
+				}
+			},
+		},
+		{
 			name: "out-https",
 			rules: func(t *testing.T) Rules {
 				return Rules{
@@ -213,6 +267,25 @@ func TestRules_Factorize(t *testing.T) {
 			want: func(t *testing.T) Rules {
 				return Rules{
 					newTestNetworkInclude(t, "in/bootpc"),
+				}
+			},
+		},
+		{
+			name: "ws-discovery",
+			rules: func(t *testing.T) Rules {
+				return Rules{
+					newTestNetwork(t, "inet", "dgram", "", "", "create"),
+					newTestNetwork(t, "inet", "dgram", "3702", "", "bind"),
+					newTestNetwork(t, "inet", "dgram", "3702", "", "receive"),
+					newTestNetwork(t, "inet", "dgram", "", "", "bind"),
+					newTestNetwork(t, "inet", "dgram", "51171", "", "getattr"),
+					newTestNetwork(t, "inet", "dgram", "51171", "3702", "send"),
+				}
+			},
+			want: func(t *testing.T) Rules {
+				return Rules{
+					newTestNetworkInclude(t, "in/ws-discovery"),
+					newTestNetworkInclude(t, "out/ws-discovery"),
 				}
 			},
 		},

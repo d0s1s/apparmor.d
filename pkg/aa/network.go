@@ -5,6 +5,7 @@
 package aa
 
 import (
+	"cmp"
 	"fmt"
 	"net"
 	"slices"
@@ -71,8 +72,8 @@ func newLocalAddress(rule rule) (LocalAddress, error) {
 
 func newLocalAddressFromLog(log map[string]string) LocalAddress {
 	return LocalAddress{
-		IP:   log["laddr"],
-		Port: log["lport"],
+		IP:   cmp.Or(log["laddr"], log["saddr"]),
+		Port: cmp.Or(log["lport"], log["src"]),
 	}
 }
 
@@ -135,8 +136,8 @@ func newPeerAddress(rule rule) (PeerAddress, error) {
 
 func newPeerAddressFromLog(log map[string]string) PeerAddress {
 	return PeerAddress{
-		IP:   log["faddr"],
-		Port: log["fport"],
+		IP:   cmp.Or(log["faddr"], log["daddr"]),
+		Port: cmp.Or(log["fport"], log["dest"]),
 		Src:  log["saddr"],
 	}
 }
@@ -217,7 +218,7 @@ func newNetwork(q Qualifier, rule rule) (Rule, error) {
 }
 
 func newNetworkFromLog(log map[string]string) Rule {
-	return &Network{
+	r := &Network{
 		Base:         newBaseFromLog(log),
 		Qualifier:    newQualifierFromLog(log),
 		LocalAddress: newLocalAddressFromLog(log),
@@ -227,6 +228,11 @@ func newNetworkFromLog(log map[string]string) Rule {
 		Type:         log["sock_type"],
 		Protocol:     log["protocol"],
 	}
+	// A raw socket has no port: the kernel logs its protocol as local port.
+	if r.Type == "raw" {
+		r.LocalAddress.Port, r.PeerAddress.Port = "", ""
+	}
+	return r
 }
 
 func (r *Network) mergeKey(b *strings.Builder) {
@@ -304,8 +310,17 @@ func (r *Network) Compare(other Rule) int {
 	return r.Qualifier.Compare(o.Qualifier)
 }
 
+// Merge merges the access of two rules on the same socket. A rule without
+// access allows all access, it is never merged.
 func (r *Network) Merge(other Rule) bool {
-	return false // Never merge network
+	o, _ := other.(*Network)
+	if !r.Equal(o.Qualifier) || r.Access == 0 || o.Access == 0 ||
+		r.Domain != o.Domain || r.Type != o.Type || r.Protocol != o.Protocol ||
+		r.LocalAddress != o.LocalAddress || r.PeerAddress != o.PeerAddress {
+		return false
+	}
+	r.Access |= o.Access
+	return r.Base.merge(o.Base)
 }
 
 func (r *Network) Lengths() []int {
